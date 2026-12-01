@@ -74,11 +74,12 @@ a:hover { color: var(--red); }
 .hero::after { animation: float 26s ease-in-out infinite alternate; }
 @media (max-width: 860px) {
   .hero::after { width: 70vw; right: -25vw; top: 2rem; transform: none; opacity: 0.45; animation-name: float-m; }
-  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; animation-name: drift-hero; }
+  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; transform: none; animation-name: breathe-hero, flow-hero; }
 }
 
 /* Slow, slight movement on the pictures (nothing follows the scroll) */
-@keyframes drift-hero { 0% { transform: scale(1.02) translate(0, 0) rotate(0deg); } 50% { transform: scale(1.12) translate(-3%, 2%) rotate(1.5deg); } 100% { transform: scale(1.18) translate(2.5%, -2%) rotate(-1deg); } }
+@keyframes breathe-hero { from { scale: 1.02; } to { scale: 1.09; } }
+@keyframes flow-hero { from { translate: -1% 0.5%; } to { translate: 1% -0.5%; } }
 @keyframes drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-2%, 1.5%); } }
 @keyframes float { from { transform: translateY(-50%) rotate(0deg) scale(1); } to { transform: translateY(calc(-50% - 14px)) rotate(10deg) scale(1.04); } }
 @keyframes float-m { from { transform: rotate(0deg) scale(1); } to { transform: translateY(-10px) rotate(10deg) scale(1.04); } }
@@ -94,9 +95,11 @@ a:hover { color: var(--red); }
   display: block; inset: -6%; width: auto; aspect-ratio: auto; border-radius: 0; opacity: 1;
   top: -6%; right: -6%; transform: none;
   background: url(../images/blots/tide-wide.jpg) center / cover;
-  animation: drift-hero 16s ease-in-out infinite alternate;
+  transform: none;
+  animation: breathe-hero 9s ease-in-out infinite alternate, flow-hero 28s ease-in-out infinite alternate;
 }
-.hero.hero-blot .wrap { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 2.5rem; }
+.hero.hero-blot .wrap { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem; align-self: stretch; position: relative; z-index: 1; }
+.hero.hero-blot .tagline-card { position: absolute; bottom: 0; left: 0; right: 0; }
 .hero.hero-blot .wrap > * { max-width: 100%; }
 .hero.hero-blot h1 {
   color: #fff; font-size: clamp(3.6rem, 10vw, 9.5rem); line-height: 0.95; max-width: none; margin: 0;
@@ -108,7 +111,7 @@ a:hover { color: var(--red); }
 .hero.hero-blot .btn:hover { background: var(--lilac); color: #fff; border-color: var(--lilac); }
 .hero.hero-blot .btn-quiet { background: transparent; color: #fff; }
 .hero.hero-blot .btn-quiet:hover { background: #fff; color: var(--lilac); }
-.hero.hero-blot .tagline-card { font-family: var(--voice); font-size: clamp(1.7rem, 4vw, 3rem); margin: 0; text-shadow: 0 2px 20px rgba(31, 37, 80, 0.4); }
+.hero.hero-blot .tagline-card { font-family: var(--voice); font-size: clamp(1.6rem, 3.6vw, 2.8rem); margin: 0; color: #fff; }
 
 /* Befriend yourself */
 .befriend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -201,7 +204,7 @@ footer { color: var(--soft); font-family: var(--mono); font-size: 0.85rem; }
 footer .biz strong { color: var(--lilac); }
 footer a { color: var(--slate); }
 
-@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; } .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero.hero-blot::after { animation: none !important; } .js-reveal .reveal { opacity: 1; transform: none; } .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
 
 /* ---------- Workshops page (light "letter" layout, now in the new palette) ---------- */
 body.pg-workshops { background: var(--ground) !important; color: var(--lilac) !important; }
