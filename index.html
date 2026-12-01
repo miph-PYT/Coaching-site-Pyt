@@ -309,10 +309,8 @@
 <link rel="alternate" hreflang="en" href="https://www.parts-work.dk/">
 <link rel="alternate" hreflang="da" href="https://www.parts-work.dk/da/">
 <script>if (new Date() >= new Date('2027-02-01T00:00:00+01:00')) document.documentElement.classList.add('ny-over');</script>
-<script>if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');</script>
-<script>document.documentElement.classList.add('js-head');</script>
 </head>
-<body class="pg-home">
+<body>
 
 <a class="ny-bar ny" href="#new-year">New Year start: save up to 2,000 kr on coaching until 31 January →</a>
 
@@ -339,19 +337,16 @@
 
 <section class="hero hero-blot">
   <div class="wrap">
-    <h1>Longing for change?</h1>
-    <p class="tagline-card">parts - work - coaching</p>
-  </div>
-</section>
-
-<section id="intro" class="band intro-band">
-  <div class="wrap">
-    <p class="intro-lead">Stop fighting with yourself. Get to know the parts of you that hold you back, and what they are trying to protect.</p>
-    <div class="actions">
-      <a class="btn" href="https://cal.com/philippm/coaching20" target="_blank" rel="noopener">Book a free 20-min intro call</a>
-      <a class="btn btn-quiet" href="#what-is">What is parts-work?</a>
+    <div>
+      <a class="ny-pill ny" href="#new-year">New Year prices until 31 Jan →</a>
+      <h1>Longing for change?</h1>
+      <p class="lead">Stop fighting with yourself. Get to know the parts of you that hold you back, and what they are trying to protect.</p>
+      <div class="actions">
+        <a class="btn" href="https://cal.com/philippm/coaching20" target="_blank" rel="noopener">Book a free 20-min intro call</a>
+        <a class="btn btn-quiet" href="#what-is">What is parts-work?</a>
+      </div>
     </div>
-    <a class="ny-pill ny" href="#new-year">New Year prices until 31 Jan →</a>
+    <p class="tagline-card">parts - work - coaching</p>
   </div>
 </section>
 
@@ -746,35 +741,6 @@
   if (!btn) return;
   btn.addEventListener('click', function () { var o = site.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   site.querySelectorAll('.navrow a').forEach(function (a) { a.addEventListener('click', function () { site.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
-})();
-</script>
-<script>
-/* Sections fade in as they come into view. Never blocks scrolling; skipped with reduce motion. */
-(function () {
-  var root = document.documentElement;
-  if (!root.classList.contains('js-reveal')) return;
-  var sel = ['#intro .wrap > *', '.befriend > *', '#what-is .kicker', '#what-is h2', '#what-is .wrap > p', '.part-card', '.no-bad-part',
-    '#start h2', '.start-steps li', '#offer h2', '#offer .narrow', '.journey', '.therapy', '.story-text > *', '.story-photo',
-    '.offers-head', '.ny-banner', '.row-offer', '.tiers-intro', '.tier', '.reflect-note', '.contact .wrap > *'];
-  var els = [].slice.call(document.querySelectorAll(sel.join(',')));
-  els.forEach(function (el) {
-    el.classList.add('reveal');
-    var sibs = [].filter.call(el.parentNode.children, function (c) { return els.indexOf(c) > -1; });
-    el.style.transitionDelay = Math.min(sibs.indexOf(el), 4) * 0.12 + 's';
-  });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  els.forEach(function (el) { io.observe(el); });
-})();
-</script>
-<script>
-/* Home: the menu bar stays out of the way on the first screen and slides in once you scroll */
-(function () {
-  var b = document.body, t = 0;
-  function check() { b.classList.toggle('head-on', window.scrollY > window.innerHeight * 0.45); }
-  window.addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; check(); }); }, { passive: true });
-  check();
 })();
 </script>
 </body>

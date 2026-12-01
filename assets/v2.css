@@ -74,12 +74,10 @@ a:hover { color: var(--red); }
 .hero::after { animation: float 26s ease-in-out infinite alternate; }
 @media (max-width: 860px) {
   .hero::after { width: 70vw; right: -25vw; top: 2rem; transform: none; opacity: 0.45; animation-name: float-m; }
-  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; transform: none; animation-name: breathe-hero, flow-hero; }
+  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; animation-name: drift; }
 }
 
 /* Slow, slight movement on the pictures (nothing follows the scroll) */
-@keyframes breathe-hero { from { scale: 1.02; } to { scale: 1.09; } }
-@keyframes flow-hero { from { translate: -1% 0.5%; } to { translate: 1% -0.5%; } }
 @keyframes drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-2%, 1.5%); } }
 @keyframes float { from { transform: translateY(-50%) rotate(0deg) scale(1); } to { transform: translateY(calc(-50% - 14px)) rotate(10deg) scale(1.04); } }
 @keyframes float-m { from { transform: rotate(0deg) scale(1); } to { transform: translateY(-10px) rotate(10deg) scale(1.04); } }
@@ -88,22 +86,20 @@ a:hover { color: var(--red); }
 /* Home hero: full-bleed blot, white type, like the business card */
 .hero.hero-blot {
   background: #efe6df; position: relative; overflow: hidden;
-  min-height: calc(100svh - 6.6rem); display: flex; align-items: center;
-  padding: 3rem 0; text-align: center; color: #fff;
+  min-height: min(86vh, 860px); display: flex; align-items: stretch;
+  padding: clamp(4rem, 10vw, 7rem) 0 clamp(2.5rem, 5vw, 3.5rem); text-align: center; color: #fff;
 }
 .hero.hero-blot::after {
   display: block; inset: -6%; width: auto; aspect-ratio: auto; border-radius: 0; opacity: 1;
   top: -6%; right: -6%; transform: none;
   background: url(../images/blots/tide-wide.jpg) center / cover;
-  transform: none;
-  animation: breathe-hero 9s ease-in-out infinite alternate, flow-hero 28s ease-in-out infinite alternate;
+  animation: drift 40s ease-in-out infinite alternate;
 }
-.hero.hero-blot .wrap { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem; align-self: stretch; position: relative; z-index: 1; }
-.hero.hero-blot .tagline-card { position: absolute; bottom: 0; left: 0; right: 0; }
+.hero.hero-blot .wrap { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 2.5rem; }
 .hero.hero-blot .wrap > * { max-width: 100%; }
 .hero.hero-blot h1 {
-  color: #fff; font-size: clamp(3.6rem, 10vw, 9.5rem); line-height: 0.95; max-width: none; margin: 0;
-  letter-spacing: -0.015em; text-shadow: none; text-wrap: balance;
+  color: #fff; font-size: clamp(3.4rem, 9vw, 8rem); line-height: 0.98; max-width: none; margin: 0 0 1.4rem;
+  text-shadow: 0 2px 30px rgba(31, 37, 80, 0.35);
 }
 .hero.hero-blot .lead { color: #fff !important; max-width: 34rem; margin-inline: auto; font-size: 1.12rem; line-height: 1.6; text-shadow: 0 1px 16px rgba(31, 37, 80, 0.5); }
 .hero.hero-blot .actions { justify-content: center; }
@@ -111,7 +107,7 @@ a:hover { color: var(--red); }
 .hero.hero-blot .btn:hover { background: var(--lilac); color: #fff; border-color: var(--lilac); }
 .hero.hero-blot .btn-quiet { background: transparent; color: #fff; }
 .hero.hero-blot .btn-quiet:hover { background: #fff; color: var(--lilac); }
-.hero.hero-blot .tagline-card { font-family: var(--voice); font-size: clamp(1.6rem, 3.6vw, 2.8rem); margin: 0; color: #fff; }
+.hero.hero-blot .tagline-card { font-family: var(--voice); font-size: clamp(1.7rem, 4vw, 3rem); margin: 0; text-shadow: 0 2px 20px rgba(31, 37, 80, 0.4); }
 
 /* Befriend yourself */
 .befriend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -204,7 +200,7 @@ footer { color: var(--soft); font-family: var(--mono); font-size: 0.85rem; }
 footer .biz strong { color: var(--lilac); }
 footer a { color: var(--slate); }
 
-@media (prefers-reduced-motion: reduce) { .hero.hero-blot::after { animation: none !important; } .js-reveal .reveal { opacity: 1; transform: none; } .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
 
 /* ---------- Workshops page (light "letter" layout, now in the new palette) ---------- */
 body.pg-workshops { background: var(--ground) !important; color: var(--lilac) !important; }
@@ -246,57 +242,16 @@ body.pg-workshops { background: var(--ground) !important; color: var(--lilac) !i
 .pg-blog .post-card { background: var(--band); color: var(--cyan); }
 .contact .subscribe input { color: #1f2550; }
 
-/* ---------- Buttons: solid colour with a soft watercolour edge, small rounded corners ---------- */
-.btn, .send, .pillbtn {
-  border-radius: 12px !important; border-color: transparent !important;
-  --glow: 31, 37, 80;
-  box-shadow: 0 0 6px 2px rgba(var(--glow), 0.55), 0 0 18px 4px rgba(var(--glow), 0.18);
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+/* ---------- Smaller, quieter buttons ---------- */
+.btn { padding: 0.6rem 1.15rem; font-size: 0.92rem; font-weight: 500; border-width: 1.5px; }
+.site nav .btn { padding: 0.42rem 0.95rem; font-size: 0.88rem; }
+.actions { gap: 0.6rem; }
+.hero.hero-blot .actions { gap: 0.7rem; }
+.hero.hero-blot .btn {
+  background: rgba(255, 255, 255, 0.82); border-color: transparent; color: var(--lilac);
+  padding: 0.55rem 1.05rem; font-size: 0.88rem;
 }
-.btn:hover, .send:hover, .pillbtn:hover { --glow: 138, 43, 52; }
-.btn-quiet, .btn.outline {
-  background: #f0d9dc !important; color: #1f2550 !important; --glow: 230, 162, 173;
-  box-shadow: 0 0 6px 2px rgba(240, 217, 220, 0.9), 0 0 16px 4px rgba(var(--glow), 0.3);
-}
-.btn-quiet:hover, .btn.outline:hover { background: #e9c6cb !important; }
-.ny-pill, .chip, .site nav a.lang { border-radius: 10px !important; border-color: transparent !important; box-shadow: 0 0 5px 1px rgba(31, 37, 80, 0.12); }
-.hero.hero-blot .btn, .contact .btn { --glow: 255, 255, 255; box-shadow: 0 0 8px 3px rgba(255, 255, 255, 0.8), 0 0 20px 6px rgba(255, 255, 255, 0.35); }
-.hero.hero-blot .btn:hover, .contact .btn:hover { --glow: 31, 37, 80; }
-.hero.hero-blot .btn-quiet, .contact .btn-quiet { background: rgba(255, 255, 255, 0.2) !important; color: #fff !important; box-shadow: 0 0 10px 4px rgba(255, 255, 255, 0.2); }
-.hero.hero-blot .btn-quiet:hover, .contact .btn-quiet:hover { background: rgba(255, 255, 255, 0.35) !important; }
-#work .btn { --glow: 247, 242, 236; }
-#work .btn:hover { --glow: 230, 162, 173; }
-#work .btn-quiet { background: rgba(247, 242, 236, 0.14) !important; color: #f7f2ec !important; box-shadow: 0 0 10px 4px rgba(247, 242, 236, 0.12); }
-#work .tier-featured .btn, #work .ny-banner .btn { --glow: 31, 37, 80; }
-#work .tier-featured .btn:hover, #work .ny-banner .btn:hover { --glow: 138, 43, 52; }
-
-/* ---------- Page ground: off-white, colour shifting gently down the page ---------- */
-html { background: #f7f2ec; }
-body, body.pg-workshops {
-  background: linear-gradient(180deg, #f7f2ec 0%, #f8eeea 18%, #f3edf1 38%, #edf0f4 58%, #f5efe9 80%, #f8f1ea 100%) !important;
-}
-.band, .hero:not(.hero-blot) { background: transparent; }
-.band-alt { background: rgba(255, 255, 255, 0.3); }
-.site { background: rgba(247, 242, 236, 0.82) !important; }
-
-/* ---------- Home: the text that used to sit on the picture, just below it ---------- */
-.intro-band { text-align: center; padding-block: clamp(3.5rem, 8vw, 6rem); }
-.intro-band .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
-.kicker-card { font-family: var(--voice); font-size: clamp(1.6rem, 3.4vw, 2.6rem); color: var(--lilac); margin: 0; }
-.intro-lead { font-family: var(--mono); font-style: italic; color: var(--slate); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; max-width: 36rem; margin: 0; }
-.intro-band .actions { justify-content: center; margin-top: 0.6rem; }
-.intro-band .ny-pill { margin: 0.4rem 0 0; background: #f0d9dc; }
-
-/* Fade in on the way down */
-.js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
-.js-reveal .reveal.in { opacity: 1; transform: none; }
-
-/* ---------- Home: full-screen picture, menu bar appears after the first screen ---------- */
-.pg-home .ny-bar { display: none; }
-.pg-home .hero.hero-blot { min-height: 100vh; min-height: 100svh; }
-.js-head .pg-home .site {
-  position: fixed; top: 0; left: 0; right: 0;
-  transform: translateY(-100%); opacity: 0; transition: transform 0.5s ease, opacity 0.5s ease;
-}
-.js-head .pg-home.head-on .site, .js-head .pg-home .site:focus-within { transform: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .js-head .pg-home .site { transition: none; } }
+.hero.hero-blot .btn:hover { background: #fff; color: var(--lilac); border-color: transparent; }
+.hero.hero-blot .btn-quiet { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.hero.hero-blot .btn-quiet:hover { background: rgba(255, 255, 255, 0.15); color: #fff; border-color: #fff; }
+.hero.hero-blot .ny-pill { font-size: 0.8rem; padding: 0.3rem 0.8rem; background: rgba(255, 255, 255, 0.7); }

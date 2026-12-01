@@ -150,23 +150,6 @@ body{position:relative}
 body::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10.5rem;right:-9.0rem;width:30rem;aspect-ratio:1;border-radius:50%;animation:tool-float 24s ease-in-out infinite alternate;background:url(../images/blots/seed.jpg) center/cover}
 @media (max-width:700px){body::before{width:18rem;top:-7.2rem;right:-6.3rem;opacity:.7}}
 .brand,.home{font-family:"IBM Plex Mono",monospace;font-weight:400}
-
-/* ---------- Buttons: solid colour with a soft watercolour edge, small rounded corners ---------- */
-.btn, .send, .pillbtn {
-  border-radius: 12px !important; border-color: transparent !important;
-  --glow: 31, 37, 80;
-  box-shadow: 0 0 6px 2px rgba(var(--glow), 0.55), 0 0 18px 4px rgba(var(--glow), 0.18);
-  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
-}
-.btn:hover, .send:hover, .pillbtn:hover { --glow: 138, 43, 52; }
-.btn-quiet, .btn.outline {
-  background: #f0d9dc !important; color: #1f2550 !important; --glow: 230, 162, 173;
-  box-shadow: 0 0 6px 2px rgba(240, 217, 220, 0.9), 0 0 16px 4px rgba(var(--glow), 0.3);
-}
-.btn-quiet:hover, .btn.outline:hover { background: #e9c6cb !important; }
-.ny-pill, .chip, .site nav a.lang { border-radius: 10px !important; border-color: transparent !important; box-shadow: 0 0 5px 1px rgba(31, 37, 80, 0.12); }
-
-body{background:linear-gradient(180deg,#f7f2ec 0%,#f8eeea 30%,#f1eef3 65%,#f6f0ea 100%) !important;background-attachment:fixed !important;min-height:100vh}
 </style>
 </head>
 <body>
