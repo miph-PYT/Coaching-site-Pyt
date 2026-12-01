@@ -74,10 +74,11 @@ a:hover { color: var(--red); }
 .hero::after { animation: float 26s ease-in-out infinite alternate; }
 @media (max-width: 860px) {
   .hero::after { width: 70vw; right: -25vw; top: 2rem; transform: none; opacity: 0.45; animation-name: float-m; }
-  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; animation-name: drift; }
+  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; animation-name: drift-hero; }
 }
 
 /* Slow, slight movement on the pictures (nothing follows the scroll) */
+@keyframes drift-hero { 0% { transform: scale(1.02) translate(0, 0) rotate(0deg); } 50% { transform: scale(1.12) translate(-3%, 2%) rotate(1.5deg); } 100% { transform: scale(1.18) translate(2.5%, -2%) rotate(-1deg); } }
 @keyframes drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-2%, 1.5%); } }
 @keyframes float { from { transform: translateY(-50%) rotate(0deg) scale(1); } to { transform: translateY(calc(-50% - 14px)) rotate(10deg) scale(1.04); } }
 @keyframes float-m { from { transform: rotate(0deg) scale(1); } to { transform: translateY(-10px) rotate(10deg) scale(1.04); } }
@@ -86,20 +87,20 @@ a:hover { color: var(--red); }
 /* Home hero: full-bleed blot, white type, like the business card */
 .hero.hero-blot {
   background: #efe6df; position: relative; overflow: hidden;
-  min-height: min(86vh, 860px); display: flex; align-items: stretch;
-  padding: clamp(4rem, 10vw, 7rem) 0 clamp(2.5rem, 5vw, 3.5rem); text-align: center; color: #fff;
+  min-height: calc(100svh - 6.6rem); display: flex; align-items: center;
+  padding: 3rem 0; text-align: center; color: #fff;
 }
 .hero.hero-blot::after {
   display: block; inset: -6%; width: auto; aspect-ratio: auto; border-radius: 0; opacity: 1;
   top: -6%; right: -6%; transform: none;
   background: url(../images/blots/tide-wide.jpg) center / cover;
-  animation: drift 40s ease-in-out infinite alternate;
+  animation: drift-hero 16s ease-in-out infinite alternate;
 }
 .hero.hero-blot .wrap { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 2.5rem; }
 .hero.hero-blot .wrap > * { max-width: 100%; }
 .hero.hero-blot h1 {
-  color: #fff; font-size: clamp(3.4rem, 9vw, 8rem); line-height: 0.98; max-width: none; margin: 0 0 1.4rem;
-  text-shadow: 0 2px 30px rgba(31, 37, 80, 0.35);
+  color: #fff; font-size: clamp(3.6rem, 10vw, 9.5rem); line-height: 0.95; max-width: none; margin: 0;
+  letter-spacing: -0.015em; text-shadow: none; text-wrap: balance;
 }
 .hero.hero-blot .lead { color: #fff !important; max-width: 34rem; margin-inline: auto; font-size: 1.12rem; line-height: 1.6; text-shadow: 0 1px 16px rgba(31, 37, 80, 0.5); }
 .hero.hero-blot .actions { justify-content: center; }
@@ -200,7 +201,7 @@ footer { color: var(--soft); font-family: var(--mono); font-size: 0.85rem; }
 footer .biz strong { color: var(--lilac); }
 footer a { color: var(--slate); }
 
-@media (prefers-reduced-motion: reduce) { .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; transform: none; } .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
 
 /* ---------- Workshops page (light "letter" layout, now in the new palette) ---------- */
 body.pg-workshops { background: var(--ground) !important; color: var(--lilac) !important; }
@@ -274,3 +275,15 @@ body, body.pg-workshops {
 .band, .hero:not(.hero-blot) { background: transparent; }
 .band-alt { background: rgba(255, 255, 255, 0.3); }
 .site { background: rgba(247, 242, 236, 0.82) !important; }
+
+/* ---------- Home: the text that used to sit on the picture, just below it ---------- */
+.intro-band { text-align: center; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.intro-band .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.kicker-card { font-family: var(--voice); font-size: clamp(1.6rem, 3.4vw, 2.6rem); color: var(--lilac); margin: 0; }
+.intro-lead { font-family: var(--mono); font-style: italic; color: var(--slate); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6; max-width: 36rem; margin: 0; }
+.intro-band .actions { justify-content: center; margin-top: 0.6rem; }
+.intro-band .ny-pill { margin: 0.4rem 0 0; background: #f0d9dc; }
+
+/* Fade in on the way down */
+.js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
