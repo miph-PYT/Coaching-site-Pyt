@@ -20,6 +20,8 @@ It's a plain website: each page is one HTML file with its own styles and scripts
 | **Blog** | `blog.html` | List of posts and the posts themselves. Content comes from `posts.json` (edit in Pages CMS). Includes the newsletter sign-up. |
 | **Session reflection** | `reflect/index.html` → `parts-work.dk/reflect` | Client reflection form with a setup step only you see, and overall feedback. Hidden from search engines. |
 | **First-session reflection** | `reflect-new/index.html` → `parts-work.dk/reflect-new` | *"After our first session"* reflection form, English and Danish. Hidden from search engines. |
+| **Danish pages** | `da/index.html`, `da/parts-work.html`, `da/workshops.html`, `da/blog.html` | The same four pages in Danish. The **DA / EN** button in the menu switches between them. If you change text on an English page, change the Danish page too. |
+| **New-look tools** | `try-v2/`, `reflect-v2/`, `reflect-new-v2/` | Copies of the three tools in the new design. They send answers to the same Google Sheets as the originals. The originals (`try/`, `reflect/`, `reflect-new/`) are untouched and still work, so links on cards and in old emails keep working. |
 
 The menu on every page links to: Parts-work, How I work, Story, Offers, Workshops, Blog, and the **Book** button.
 
@@ -38,6 +40,10 @@ Cover photos you upload are stored in the `images/` folder.
 
 ### Workshops (`workshops.json`)
 See **[WORKSHOPS.md](WORKSHOPS.md)** for the full step-by-step guide.
+
+Each workshop also has **Danish:** fields at the bottom. Whatever you write there is shown on the Danish workshops page; anything you leave empty shows the English text instead.
+
+Blog posts have no Danish fields: a post shows on both the English and the Danish blog in the language you wrote it in.
 
 ---
 
@@ -64,7 +70,7 @@ These things are not in the CMS. Change them in the HTML files (on GitHub: open 
 | `cal.com/philippm/full` | *A Full Season Inside* |
 | `cal.com/philippm/single-session` | Single session |
 
-> **Design note:** Home, Parts-work and Blog share the same dark-teal styles. If you change the design of one, copy the change to the other two. The Workshops page has its own light "letter" design.
+> **Design note (new design, Dec 2026):** the colours, fonts and new sections live in one shared file, `assets/v2.css`, which every main page (English and Danish) loads after its own styles. Change a colour there and it changes everywhere. The soft blot pictures are in `images/blots/`; they were generated for this site and are free to use anywhere.
 
 ---
 
@@ -72,7 +78,7 @@ These things are not in the CMS. Change them in the HTML files (on GitHub: open 
 
 | Feature | Where | How it works |
 |---|---|---|
-| **Floating parts** | Home, Parts-work, Blog | Soft coloured shapes drift on the right side of the page, react a little to the mouse and to scrolling, and gather together near the contact section. They're drawn in a `<canvas class="parts-layer">`. They never lock or block scrolling. People who've switched on *reduce motion* see them standing still. |
+| **Slow-moving pictures** | Every page | The blot pictures (top of each page, the booking section, the workshop header, the three part dots, the circle on the tools) drift, turn or breathe very slowly on their own. Nothing reacts to scrolling. It's all in `assets/v2.css` (look for `drift`, `float`, `pan`, `breathe`). People who've switched on *reduce motion* see them standing still. The old floating shapes were removed in Dec 2026. |
 | **Journey line** | Home (*How I work*), Parts-work (*What happens in a session*) | A line draws itself between the numbered steps when the section comes into view. |
 | **Crossed-out lines** | Workshops | The critic's lines get crossed out one by one, and a kinder question appears under each. |
 | **Mobile menu** | Every page | On phones the top bar shows your name, **Book** and a ☰ button. Tapping ☰ opens the links as a list; tapping a link closes it. |

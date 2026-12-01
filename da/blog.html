@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | parts-work.dk</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Noter om at være lidt mindre sød og artig, de dele vi skjuler, og hvad der sker, når vi lader dem tale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Soft Kink family palette, deepened so text stays readable */
+  :root {
+    --ground: #1f5f58;      /* page background */
+    --band: #2f7b70;        /* hero and alternating bands */
+    --raised: #2a6e66;      /* cards on the ground */
+    --sunk: #1a524c;        /* panels inside cards */
+    --brand: #46998d;       /* Soft Kink teal, used as an accent */
+    --lilac: #e8d4f0;
+    --cyan: #e0faff;
+    --soft: #cfeee9;        /* secondary text */
+    --ink: #1d4f80;         /* text on lilac */
+    --blue: #2a6fb0;
+    --ochre: #d4a33a;       /* from the shirt in the photo */
+    --rose: #dcb2bd;        /* from the sky in the photo */
+    --display: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+    --voice: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --measure: 40rem;
+    --wide: 72rem;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--cyan);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  a { color: var(--lilac); }
+  :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 4px; }
+  [id] { scroll-margin-top: 5rem; }
+  p { margin: 0 0 1.1em; }
+
+  h2, h3 { font-family: var(--voice); font-style: italic; font-weight: 600; line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(2.3rem, 4.4vw, 3.2rem); color: var(--lilac); margin-bottom: 1.2rem; }
+  h3 { font-size: 1.55rem; color: var(--cyan); margin-bottom: 0.4rem; }
+
+  .wrap { width: min(100% - 3rem, var(--wide)); margin-inline: auto; }
+  .narrow { max-width: var(--measure); }
+  .wrap.narrow { max-width: none; }
+  .wrap.narrow > * { max-width: var(--measure); }
+  .band { padding: clamp(4rem, 9vw, 6.5rem) 0; }
+  .band-alt { background: var(--band); }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    background: var(--lilac);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid var(--lilac);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--cyan); border-color: var(--cyan); }
+  .btn-quiet { background: transparent; color: var(--lilac); }
+  .btn-quiet:hover { background: var(--lilac); color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+  /* Header */
+  .site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(31, 95, 88, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(224, 250, 255, 0.12);
+  }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--lilac); text-decoration: none; }
+  .site nav { display: flex; align-items: center; gap: 1.4rem; }
+  .site .navrow { display: flex; align-items: center; gap: 1.4rem; }
+  .site nav a { color: var(--soft); text-decoration: none; font-size: 0.95rem; }
+  .site nav a:hover { color: var(--lilac); }
+  .site nav .btn { color: var(--ink); padding: 0.5rem 1.15rem; font-size: 0.95rem; }
+
+  /* Hero: the one bold moment */
+  .hero { background: var(--band); position: relative; overflow: hidden; padding: clamp(4.5rem, 11vw, 8rem) 0 clamp(4rem, 9vw, 6.5rem); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .parts-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  main .wrap, footer .wrap { position: relative; z-index: 1; }
+  .contact { min-height: 26rem; }
+  .hero-where { color: var(--soft); font-size: 0.95rem; margin-bottom: 1.6rem; }
+  .hero h1 {
+    font-family: var(--voice); font-style: italic; font-weight: 600;
+    font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.12;
+    color: var(--cyan); max-width: 21ch; margin: 0 0 1.8rem;
+  }
+  .hero h1 .hl { color: var(--lilac); }
+  .hero .lead { font-size: 1.2rem; max-width: 34rem; color: var(--cyan); }
+
+  /* For you */
+  .foryou > * { max-width: var(--measure); }
+  .foryou p { font-size: 1.2rem; margin-bottom: 1.6rem; }
+
+  /* Parts-work explainer */
+
+  /* How I work */
+  .pull {
+    font-family: var(--voice); font-style: italic; font-weight: 600;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.3;
+    color: var(--lilac); max-width: 36ch; margin: 0 0 3.5rem;
+  }
+  .journey { position: relative; margin-top: 2.5rem; padding-right: 2.5rem; }
+  .journey-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .journey-path path { fill: none; stroke: var(--lilac); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+  .steps { position: relative; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.8rem; counter-reset: step; }
+  .steps li { position: relative; padding-top: 3.4rem; }
+  .steps .marker {
+    position: absolute; top: 0; left: 0; z-index: 1;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--lilac); color: var(--ink);
+    font-family: var(--body); font-weight: 500;
+    box-shadow: 0 0 0 6px var(--ground);
+  }
+  .steps p { color: var(--soft); font-size: 0.97rem; margin: 0; }
+  .steps .step-final {
+    grid-column: 1 / -1;
+    margin-top: 3.6rem;
+    padding: 2.6rem 2rem 1.8rem;
+    background: var(--lilac); color: var(--ink);
+    border-radius: 1.5rem;
+  }
+  .steps .step-final .marker { top: -1.25rem; left: 1.6rem; background: var(--cyan); box-shadow: 0 0 0 6px var(--ground); width: 2.8rem; height: 2.8rem; top: -1.4rem; }
+  .steps .step-final h3 { color: var(--ink); }
+  .steps .step-final p { color: var(--ink); font-size: 1.12rem; font-weight: 500; max-width: 46rem; }
+  .therapy { margin-top: 3.5rem; max-width: var(--measure); background: var(--raised); border-radius: 1.4rem; }
+  .therapy summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.4rem; border-radius: 1.4rem; }
+  .therapy summary::-webkit-details-marker { display: none; }
+  .therapy summary h3 { margin: 0; }
+  .therapy[open] .toggle::before { content: "\00d7"; }
+  .therapy p { color: var(--soft); padding: 0 1.4rem 1.3rem; margin: 0; }
+
+  /* Story */
+  .story-grid { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .story-photo { margin: 0; position: sticky; top: 6rem; }
+  .story-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2rem; }
+  .story-text p { color: var(--soft); }
+  .story-text .tagline {
+    font-family: var(--voice); font-style: italic; font-weight: 600;
+    font-size: 1.6rem; line-height: 1.35; color: var(--cyan); margin: 2rem 0 1rem;
+  }
+  .tagline strong { font-weight: 600; }
+
+  /* Offers */
+  .offers-head { max-width: var(--measure); margin-bottom: 2.5rem; }
+  .offers-head p { color: var(--soft); margin: 0 0 1.4rem; }
+
+  .row-offer { background: var(--raised); border-radius: 1.6rem; }
+  .row-offer summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1.2rem; padding: 1.3rem 1.5rem; border-radius: 1.6rem; }
+  .row-offer summary::-webkit-details-marker { display: none; }
+  .row-offer .dot { flex: 0 0 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--lilac); }
+  .row-offer .dot-alt { background: var(--brand); box-shadow: inset 0 0 0 2px var(--lilac); }
+  .row-text { flex: 1; min-width: 0; }
+  .row-text h3 { margin: 0; }
+  .row-text span { color: var(--soft); font-size: 0.95rem; }
+  .pill { flex: 0 0 auto; background: var(--sunk); color: var(--cyan); font-weight: 500; font-size: 0.9rem; padding: 0.35rem 0.9rem; border-radius: 999px; white-space: nowrap; }
+  .toggle { flex: 0 0 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--lilac); color: var(--ink); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+  .toggle::before { content: "+"; }
+  .row-offer[open] .toggle::before { content: "\00d7"; }
+  .row-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; padding: 0 1.5rem 1.6rem 3.6rem; }
+  .row-body p { color: var(--soft); }
+
+  .ticks { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .ticks li { position: relative; padding-left: 1.3rem; margin-bottom: 0.45rem; font-size: 0.95rem; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--lilac); }
+
+  .price-panel { background: var(--sunk); border-radius: 1.2rem; padding: 1.5rem; align-self: start; }
+  .price { font-family: var(--body); font-weight: 500; letter-spacing: -0.01em; font-size: 1.9rem; color: var(--cyan); line-height: 1.1; margin: 0 0 0.3rem; }
+  .price-note { color: var(--soft); font-size: 0.9rem; margin: 0 0 1.2rem; }
+
+  .tiers-intro { color: var(--soft); max-width: var(--measure); margin: 3rem 0 1.6rem; }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; align-items: stretch; margin-bottom: 3rem; }
+  .tier { position: relative; display: flex; flex-direction: column; background: var(--raised); border-radius: 1.6rem; padding: 2rem 1.6rem 1.7rem; }
+  .tier-featured { background: var(--band); box-shadow: inset 0 0 0 2px var(--lilac); }
+  .tier-level { color: var(--lilac); font-weight: 500; font-size: 0.95rem; }
+  .tier h3 { font-size: 1.7rem; margin: 0.3rem 0 0.5rem; min-height: 2.3em; }
+  .tier-sub { color: var(--soft); font-size: 0.95rem; margin-bottom: 0.4rem; min-height: 3.3em; }
+  .tier-meta { color: var(--soft); font-size: 0.88rem; margin-bottom: 1.4rem; }
+  .tier .ticks { margin: 1.3rem 0 1.8rem; }
+  .tier .btn { margin-top: auto; text-align: center; }
+  .badge { position: absolute; top: -0.85rem; left: 1.6rem; background: var(--lilac); color: var(--ink); font-family: var(--body); font-weight: 500; font-size: 0.82rem; padding: 0.25rem 0.85rem; border-radius: 999px; }
+
+  .reflect-note { color: var(--soft); font-size: 0.9rem; margin-top: 1.4rem; }
+
+  /* Contact */
+  .contact { background: var(--band); position: relative; overflow: hidden; }
+  .contact .wrap { position: relative; z-index: 1; }
+  .contact h2 { color: var(--lilac); }
+  .contact p { color: var(--cyan); }
+  .contact .actions { justify-content: flex-start; }
+
+  footer { padding: 2rem 0; color: var(--soft); font-size: 0.88rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.2rem; }
+  footer .biz { font-style: normal; line-height: 1.6; }
+  footer .biz strong { color: var(--cyan); font-weight: 500; }
+  footer a { color: var(--soft); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3.2rem; }
+  }
+  @media (max-width: 860px) {
+    .site .wrap { flex-wrap: wrap; row-gap: 0.4rem; padding-bottom: 0.6rem; }
+    .site nav { display: contents; }
+    .site nav .btn { order: 2; }
+    .site .navrow { order: 3; flex-basis: 100%; display: flex; gap: 0.85rem; overflow-x: auto; scrollbar-width: none; padding: 0.2rem 0 0.1rem; }
+    .site .navrow::-webkit-scrollbar { display: none; }
+    .site .navrow a { white-space: nowrap; font-size: 0.88rem; }
+    .tiers { grid-template-columns: 1fr; }
+    .tier-featured { order: -1; }
+    .tier h3, .tier-sub { min-height: 0; }
+    .row-body { grid-template-columns: 1fr; padding-left: 1.5rem; }
+    .story-grid { grid-template-columns: 1fr; }
+    .story-photo { position: static; order: -1; max-width: 26rem; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; row-gap: 2.4rem; }
+    .journey { padding-right: 0; }
+    .steps li:not(.step-final) { padding-top: 0; padding-left: 3.6rem; }
+    .row-offer summary { flex-wrap: wrap; }
+    .row-text { flex-basis: calc(100% - 2.5rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+
+
+  .foot-right { text-align: right; }
+  .foot-right p { margin: 0 0 0.4rem; }
+  .site nav a[aria-current="page"] { color: var(--lilac); }
+  @media (max-width: 760px) { .foot-right { text-align: left; } }
+
+  .hero .lead { max-width: 36rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+  .chip { font: inherit; font-size: 0.95rem; cursor: pointer; padding: 0.45rem 1rem; border-radius: 999px; border: 2px solid var(--lilac); background: transparent; color: var(--lilac); }
+  .chip[aria-pressed="true"] { background: var(--lilac); color: var(--ink); }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  .post-card { display: flex; flex-direction: column; background: var(--raised); border-radius: 1.6rem; overflow: hidden; color: inherit; text-decoration: none; }
+  .post-card:hover h3 { color: var(--lilac); }
+  .post-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .post-card .inner { padding: 1.5rem 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .post-meta { color: var(--soft); font-size: 0.88rem; margin-bottom: 0.6rem; }
+  .post-card p { color: var(--soft); font-size: 0.97rem; }
+  .post-card .more { margin-top: auto; color: var(--lilac); font-weight: 500; }
+  .article { max-width: var(--measure); }
+  .article .post-meta { margin-bottom: 1.6rem; }
+  .article img { width: 100%; border-radius: 1.6rem; margin-bottom: 1.8rem; }
+  .article .body p { font-size: 1.12rem; color: var(--cyan); }
+  .back { display: inline-block; color: var(--soft); text-decoration: none; margin-bottom: 1.6rem; cursor: pointer; }
+  .back:hover { color: var(--lilac); }
+  .empty { color: var(--soft); }
+  .subscribe { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; max-width: 34rem; }
+  .subscribe label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .subscribe input { flex: 1 1 14rem; font: inherit; padding: 0.8rem 1.2rem; border-radius: 999px; border: 2px solid var(--cyan); background: transparent; color: var(--cyan); }
+  .subscribe input::placeholder { color: var(--soft); }
+  .subscribe button { cursor: pointer; }
+  @media (max-width: 960px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .posts { grid-template-columns: 1fr; } }
+
+  /* Mobile menu: brand + Book + menu button; links open as a list */
+  .menu-toggle { display: none; }
+  @media (max-width: 860px) {
+    .site .wrap { flex-wrap: wrap; row-gap: 0; padding: 0.7rem 0; }
+    .site nav { display: contents; }
+    .brand { order: 1; margin-right: auto; }
+    .site nav .btn { order: 2; }
+    .menu-toggle { order: 3; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-left: 0.6rem; border-radius: 50%; border: 2px solid var(--menu-line, rgba(224,250,255,0.35)); background: transparent; color: var(--menu-ink, var(--lilac)); cursor: pointer; padding: 0; }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 1.05rem; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform 0.2s, background 0.2s; }
+    .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+    .menu-toggle span::before { top: -6px; } .menu-toggle span::after { top: 6px; }
+    .site.open .menu-toggle span { background: transparent; }
+    .site.open .menu-toggle span::before { transform: translateY(6px) rotate(45deg); }
+    .site.open .menu-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+    .site .navrow { order: 4; flex-basis: 100%; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 0 0.3rem; overflow: visible; }
+    .site.open .navrow { display: flex; }
+    .site .navrow a { font-size: 1.1rem; padding: 0.7rem 0; white-space: normal; border-top: 1px solid var(--menu-line, rgba(224,250,255,0.12)); }
+    .site .wrap { gap: 0.5rem; flex-wrap: wrap; }
+    .brand { font-size: clamp(1rem, 4.6vw, 1.2rem); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+    .site nav .btn { padding: 0.45rem 0.95rem; font-size: 0.9rem; white-space: nowrap; flex: 0 0 auto; }
+    .menu-toggle { flex: 0 0 auto; margin-left: 0; }
+    .site .wrap { flex-wrap: nowrap; position: relative; padding: 0.7rem 0; }
+    .site .navrow { position: absolute; top: 100%; left: -1.5rem; right: -1.5rem; padding: 0.3rem 1.5rem 0.8rem; background: var(--menu-bg, rgba(31,95,88,0.98)); border-bottom: 1px solid var(--menu-line, rgba(224,250,255,0.12)); box-shadow: 0 18px 30px rgba(0,0,0,0.15); }
+  }
+</style>
+<link rel="stylesheet" href="../assets/v2.css">
+<link rel="alternate" hreflang="en" href="https://www.parts-work.dk/blog.html">
+<link rel="alternate" hreflang="da" href="https://www.parts-work.dk/da/blog.html">
+</head>
+<body class="pg-blog">
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Philipp Mitterhofer</a>
+    <nav aria-label="Hovedmenu">
+      <span class="navrow">
+        <a href="parts-work.html">Parts-work</a>
+        <a href="index.html#offer">Sådan arbejder jeg</a>
+        <a href="index.html#story">Min historie</a>
+        <a href="index.html#work">Tilbud</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a class="lang" href="../blog.html" hreflang="en" lang="en" aria-label="English">EN</a>
+      </span>
+      <a class="btn" href="index.html#work">Book</a>
+    </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-where">Bloggen</p>
+    <h1>Noter fra parts-work.</h1>
+    <p class="lead">Tanker om at være lidt mindre sød og artig, de dele vi skjuler, og hvad der sker, når vi lader dem tale.</p>
+  </div>
+</section>
+
+<section class="band" id="posts">
+  <div class="wrap" id="blog-root">
+    <p class="empty">Henter indlæg…</p>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap narrow">
+    <h2>Få nye indlæg på mail.</h2>
+    <p>Et brev en gang imellem, når der er skrevet noget nyt. Ingen spam, afmeld når som helst.</p>
+    <form class="subscribe" id="subscribe">
+      <label for="nl-email">Din e-mail</label>
+      <input id="nl-email" type="email" required placeholder="Din e-mail" autocomplete="email">
+      <button class="btn" type="submit">Tilmeld</button>
+    </form>
+    <p id="subscribed" hidden>Tak. Dit mailprogram åbner nu med tilmeldingen klar til at blive sendt.</p>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <address class="biz">
+      <strong>Philipp Mitterhofer</strong><br>
+      Nørre Farimagsgade 57, 1364 København<br>
+      CVR 41445726<br>
+      <a href="mailto:Philipp@parts-work.dk">Philipp@parts-work.dk</a><br>
+      <a href="https://www.instagram.com/partswork_dk/">@partswork_dk</a>
+    </address>
+    <div class="foot-right">
+      <p>Coaching er ikke terapi eller medicinsk behandling.<br>Alle priser er i DKK inkl. 25 % moms.</p>
+      <p>© 2026 Philipp Mitterhofer · parts-work.dk</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* Blog: reads posts.json (edited in Pages CMS); #slug opens a post */
+(function () {
+  var FALLBACK = [{"title": "The good one in the room", "slug": "the-good-one", "topic": "Good kids", "date": "2026-10-01", "read": "5 min read", "excerpt": "Being easy to be around was a skill you learned early. It worked. So why does it feel so tight now?", "body": "Most of the people I work with were the easy child. The one who read the room, didn't make a fuss, brought home the grades. Nobody had to worry about them.\n\nThat skill doesn't disappear when we grow up. It becomes a career, a relationship style, a way of being liked. And for a long time it works beautifully.\n\nUntil one day something in you gets quietly fed up. Not with anyone else, but with the version of you that is always fine.\n\nThat fed-up voice isn't a problem to fix. It's a part of you that has been waiting a very long time to be invited in."}, {"title": "What it feels like to meet a part", "slug": "meeting-a-part", "topic": "Parts work", "date": "2026-09-01", "read": "4 min read", "excerpt": "It's less mystical than it sounds. Often it starts with a simple question: who in you is saying that?", "body": "When people first hear about parts work, they imagine something dramatic. In practice it's mostly curiosity.\n\nYou notice a reaction, say the urge to apologise for taking up time, and instead of acting on it or pushing it away, you turn towards it. What does it want? What is it afraid would happen?\n\nAlmost always, the part turns out to be trying to help. It just learned its job a long time ago and never got an update.\n\nSomething softens when a part feels heard. That softening is where change actually begins."}, {"title": "On being told you were too much", "slug": "too-much", "topic": "Edges", "date": "2026-08-01", "read": "6 min read", "excerpt": "Too loud, too intense, too strange. What if those were never flaws, just parts of you without a place to go?", "body": "Many of us carry a sentence from long ago: you're too much. Sometimes it was said out loud. Sometimes it was just a look.\n\nSo we made ourselves smaller and tidier, and we got very good at it.\n\nIn my own life, it was spaces at the edges of what's considered normal that gave those parts somewhere to land. Places where nobody flinched.\n\nYou don't have to blow your life up to give your edges more room. Often it starts with one honest conversation where nothing needs to be hidden."}];
+  var EMAIL = 'Philipp@parts-work.dk';
+  var root = document.getElementById('blog-root');
+  var posts = [], topic = 'Alle';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function date(d) {
+    if (!d) return '';
+    var x = new Date(d + 'T12:00:00');
+    return isNaN(x) ? esc(d) : x.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function meta(p) { return [esc(p.topic), date(p.date), esc(p.read)].filter(Boolean).join(', '); }
+  function img(src, alt) { return src ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">' : ''; }
+
+  function list() {
+    if (!posts.length) { root.innerHTML = '<p class="empty">De første indlæg er på vej.</p>'; return; }
+    var topics = ['Alle'];
+    posts.forEach(function (p) { if (p.topic && topics.indexOf(p.topic) < 0) topics.push(p.topic); });
+    var shown = posts.filter(function (p) { return topic === 'Alle' || p.topic === topic; });
+    root.innerHTML =
+      '<div class="filters" role="group" aria-label="Filtrér efter emne">' +
+        topics.map(function (t) { return '<button class="chip" type="button" data-topic="' + esc(t) + '" aria-pressed="' + (t === topic) + '">' + esc(t) + '</button>'; }).join('') +
+      '</div>' +
+      (shown.length ? '<div class="posts">' + shown.map(function (p) {
+        return '<a class="post-card" href="#' + esc(p.slug) + '">' + img(p.cover, '') +
+          '<div class="inner"><p class="post-meta">' + meta(p) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p><span class="more">Læs indlægget</span></div></a>';
+      }).join('') + '</div>' : '<p class="empty">Ingen indlæg om dette emne endnu.</p>');
+    root.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { topic = b.dataset.topic; list(); }); });
+  }
+
+  function article(p) {
+    var body = String(p.body || '').split(/\n\s*\n/).map(function (para) { return '<p>' + esc(para.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    root.innerHTML = '<article class="article"><a class="back" href="#">&larr; Alle indlæg</a>' +
+      '<h2>' + esc(p.title) + '</h2><p class="post-meta">' + meta(p) + '</p>' + img(p.cover, p.title) +
+      '<div class="body">' + body + '</div>' +
+      '<div class="actions"><a class="btn" href="https://cal.com/philippm/coaching20" target="_blank" rel="noopener">Book en gratis intro-samtale</a></div></article>';
+    document.title = p.title + ' | parts-work.dk';
+  }
+
+  function route() {
+    var slug = decodeURIComponent(location.hash.slice(1));
+    var p = posts.filter(function (x) { return x.slug === slug; })[0];
+    if (p) { article(p); document.getElementById('posts').scrollIntoView(); }
+    else { document.title = 'Blog | parts-work.dk'; list(); }
+  }
+
+  function load(data) {
+    var p = Array.isArray(data) ? data : data && data.posts;
+    posts = (Array.isArray(p) ? p : FALLBACK).filter(function (x) { return x.title && x.slug && !/^\[/.test(x.title); }).slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    route();
+  }
+
+  fetch('../posts.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(load).catch(function () { load(null); });
+  window.addEventListener('hashchange', route);
+
+  var form = document.getElementById('subscribe');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var from = document.getElementById('nl-email').value;
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Tilmelding til nyhedsbrev') +
+      '&body=' + encodeURIComponent('Tilføj mig venligst til nyhedsbrevet fra parts-work.dk: ' + from);
+    form.hidden = true; document.getElementById('subscribed').hidden = false;
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var site = document.querySelector('.site'), btn = site && site.querySelector('.menu-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () { var o = site.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  site.querySelectorAll('.navrow a').forEach(function (a) { a.addEventListener('click', function () { site.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+})();
+</script>
+</body>
+</html>

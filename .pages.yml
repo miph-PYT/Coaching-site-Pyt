@@ -65,3 +65,18 @@ content:
             fields:
               - { name: title, label: Step, type: string }
               - { name: text, label: Description, type: string }
+          - { name: title_da, label: "Danish: Title (leave empty to use the English one)", type: string }
+          - { name: tagline_da, label: "Danish: One-line description", type: string }
+          - { name: length_da, label: "Danish: Length", type: string }
+          - { name: language_da, label: "Danish: Language", type: string }
+          - { name: next_da, label: "Danish: Next date and venue", type: string }
+          - { name: bring_da, label: "Danish: What to bring", type: string }
+          - { name: intro_da, label: "Danish: Intro text (leave an empty line between paragraphs)", type: text }
+          - { name: foryou_da, label: "Danish: This is for you if… (one line each)", type: string, list: true }
+          - name: steps_da
+            label: "Danish: What happens (in order)"
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Step, type: string }
+              - { name: text, label: Description, type: string }
