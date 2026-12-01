@@ -11,7 +11,7 @@
 <meta name="description" content="What parts work is and what happens in a session: getting to know the voices inside you, including the ones you have kept hidden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Soft Kink family palette, deepened so text stays readable */
   :root {
@@ -289,6 +289,9 @@
     .site .navrow { position: absolute; top: 100%; left: -1.5rem; right: -1.5rem; padding: 0.3rem 1.5rem 0.8rem; background: var(--menu-bg, rgba(31,95,88,0.98)); border-bottom: 1px solid var(--menu-line, rgba(224,250,255,0.12)); box-shadow: 0 18px 30px rgba(0,0,0,0.15); }
   }
 </style>
+<link rel="stylesheet" href="assets/v2.css">
+<link rel="alternate" hreflang="en" href="https://www.parts-work.dk/parts-work.html">
+<link rel="alternate" hreflang="da" href="https://www.parts-work.dk/da/parts-work.html">
 </head>
 <body>
 
@@ -303,6 +306,7 @@
         <a href="index.html#work">Offers</a>
         <a href="workshops.html">Workshops</a>
         <a href="blog.html">Blog</a>
+        <a class="lang" href="da/parts-work.html" hreflang="da" lang="da" aria-label="Dansk">DA</a>
       </span>
       <a class="btn" href="index.html#work">Book</a>
     </nav>
@@ -387,7 +391,8 @@
       <strong>Philipp Mitterhofer</strong><br>
       Nørre Farimagsgade 57, 1364 København<br>
       CVR 41445726<br>
-      <a href="mailto:Philipp@parts-work.dk">Philipp@parts-work.dk</a>
+      <a href="mailto:Philipp@parts-work.dk">Philipp@parts-work.dk</a><br>
+      <a href="https://www.instagram.com/partswork_dk/">@partswork_dk</a>
     </address>
     <div class="foot-right">
       <p>Coaching is not therapy or medical treatment.<br>All prices are in DKK incl. 25% VAT.</p>
@@ -485,7 +490,7 @@
   var canvas = document.querySelector('.parts-layer');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
-  var COLOURS = ['#46998d', '#e8d4f0', '#e0faff', '#d4a33a', '#dcb2bd', '#5fb3a5'];
+  var COLOURS = ['#e6a2ad', '#a9c0de', '#c8b2d6', '#f0c2a8', '#b9cfe6', '#e9b7c0'];
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pointer = { x: -9999, y: -9999 };
   var w, h, small, parts = [], t = 0, lastScroll = window.scrollY, lag = 0;
@@ -537,8 +542,8 @@
   function visibility() {
     var heroOn = hero ? smooth(-h * 0.1, h * 0.35, hero.getBoundingClientRect().bottom) : 0;
     var endOn = contact ? smooth(h * 0.9, h * 0.4, contact.getBoundingClientRect().top) : 0;
-    var base = small ? 0.32 : 0.5;
-    var top = small ? 0.6 : 0.9;
+    var base = small ? 0.22 : 0.32;
+    var top = small ? 0.4 : 0.55;
     return base + (top - base) * Math.max(heroOn, endOn);
   }
 
@@ -597,6 +602,7 @@
   function draw() {
     ctx.clearRect(0, 0, w, h);
     ctx.globalAlpha = visibility();
+    ctx.filter = 'blur(' + (small ? 6 : 12) + 'px)';
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
       ctx.fillStyle = p.c;

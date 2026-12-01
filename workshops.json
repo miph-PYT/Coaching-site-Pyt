@@ -19,12 +19,68 @@
         "You're curious about parts-work and don't know where to start"
       ],
       "steps": [
-        { "title": "Landing", "text": "We arrive, with a cup of coffee." },
-        { "title": "Parts-work in plain words", "text": "What a \"part\" is, and why there are no bad ones." },
-        { "title": "Meeting your critic", "text": "A short guided exercise with your notebook." },
-        { "title": "Two questions", "text": "We ask the critic what it's trying to do for you, and what it's afraid of." },
-        { "title": "Sharing", "text": "In pairs, then in the group, as much or as little as you like." },
-        { "title": "Closing", "text": "We thank the part, and you take home a card with the questions for the next time it shows up." }
+        {
+          "title": "Landing",
+          "text": "We arrive, with a cup of coffee."
+        },
+        {
+          "title": "Parts-work in plain words",
+          "text": "What a \"part\" is, and why there are no bad ones."
+        },
+        {
+          "title": "Meeting your critic",
+          "text": "A short guided exercise with your notebook."
+        },
+        {
+          "title": "Two questions",
+          "text": "We ask the critic what it's trying to do for you, and what it's afraid of."
+        },
+        {
+          "title": "Sharing",
+          "text": "In pairs, then in the group, as much or as little as you like."
+        },
+        {
+          "title": "Closing",
+          "text": "We thank the part, and you take home a card with the questions for the next time it shows up."
+        }
+      ],
+      "title_da": "Kaffe med din indre kritiker",
+      "tagline_da": "Mød stemmen, der holder dig tilbage, med nysgerrighed i stedet for kamp.",
+      "length_da": "60 minutter (frokostversion) eller 2 timer",
+      "language_da": "Engelsk eller dansk",
+      "bring_da": "En notesbog og en kuglepen",
+      "intro_da": "Det er ikke godt nok endnu. Hvem tror du lige, du er? Lige et tjek mere, før du sender det.\n\nDe fleste af os kender den stemme. Og de fleste af os har prøvet at diskutere med den, ignorere den eller råbe den ned. Det virker sjældent.\n\nI denne workshop sætter vi os ned med den indre kritiker over en kop kaffe og bliver nysgerrige på den. Hvad prøver den at gøre for dig? Hvad er den bange for, der ville ske, hvis den holdt op?\n\nSelv den højlydte, kritiske del har en god grund til det, den gør.",
+      "foryou_da": [
+        "Du kender en stemme, der siger, at det ikke er godt nok endnu",
+        "Du står i vejen for dig selv og tænker: \"Hvorfor kan jeg ikke bare gøre det?\"",
+        "Du er træt af at kæmpe mod dig selv",
+        "Du er nysgerrig på parts-work og ved ikke, hvor du skal starte"
+      ],
+      "steps_da": [
+        {
+          "title": "Ankomst",
+          "text": "Vi lander, med en kop kaffe."
+        },
+        {
+          "title": "Parts-work i almindelige ord",
+          "text": "Hvad en \"del\" er, og hvorfor der ikke findes dårlige dele."
+        },
+        {
+          "title": "Mød din kritiker",
+          "text": "En kort guidet øvelse med din notesbog."
+        },
+        {
+          "title": "To spørgsmål",
+          "text": "Vi spørger kritikeren, hvad den prøver at gøre for dig, og hvad den er bange for."
+        },
+        {
+          "title": "Deling",
+          "text": "To og to, derefter i gruppen, så meget eller så lidt du har lyst til."
+        },
+        {
+          "title": "Afslutning",
+          "text": "Vi takker delen, og du får et kort med spørgsmålene med hjem til næste gang, den dukker op."
+        }
       ]
     }
   ]
