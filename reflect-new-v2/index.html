@@ -150,6 +150,27 @@ body{position:relative}
 body::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10.5rem;right:-9.0rem;width:30rem;aspect-ratio:1;border-radius:50%;animation:tool-float 24s ease-in-out infinite alternate;background:url(../images/blots/seed.jpg) center/cover}
 @media (max-width:700px){body::before{width:18rem;top:-7.2rem;right:-6.3rem;opacity:.7}}
 .brand,.home{font-family:"IBM Plex Mono",monospace;font-weight:400}
+
+/* ---------- Paper buttons: grain like watercolour paper, a soft edge ---------- */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 -.38'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23d%29'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23l%29'/%3E%3C/svg%3E");
+}
+.btn, .ny-pill, .chip, .send, .pillbtn, .site nav a.lang {
+  position: relative; isolation: isolate;
+  --be: rgba(31, 37, 80, 0.45);
+  box-shadow: 0 0 1.5px 1px var(--be), 0 2px 8px -3px rgba(31, 37, 80, 0.3);
+}
+.btn::before, .ny-pill::before, .chip::before, .send::before, .pillbtn::before, .site nav a.lang::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: var(--grain), linear-gradient(170deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.07));
+  background-size: 180px 180px, 100% 100%;
+  opacity: 0.5;
+}
+.btn-quiet, .btn.outline { --be: rgba(31, 37, 80, 0.3); border-width: 1.5px !important; }
+.ny-pill, .site nav a.lang { --be: rgba(31, 37, 80, 0.18); }
+
+body{background:linear-gradient(180deg,#f7f2ec 0%,#f8eeea 30%,#f1eef3 65%,#f6f0ea 100%) !important;background-attachment:fixed !important;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:var(--grain);background-size:180px 180px;opacity:.28}
 </style>
 </head>
 <body>
