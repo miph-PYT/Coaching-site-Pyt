@@ -290,3 +290,13 @@ body, body.pg-workshops {
 /* Fade in on the way down */
 .js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Home: full-screen picture, menu bar appears after the first screen ---------- */
+.pg-home .ny-bar { display: none; }
+.pg-home .hero.hero-blot { min-height: 100vh; min-height: 100svh; }
+.js-head .pg-home .site {
+  position: fixed; top: 0; left: 0; right: 0;
+  transform: translateY(-100%); opacity: 0; transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.js-head .pg-home.head-on .site, .js-head .pg-home .site:focus-within { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js-head .pg-home .site { transition: none; } }

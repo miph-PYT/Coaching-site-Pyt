@@ -310,8 +310,9 @@
 <link rel="alternate" hreflang="da" href="https://www.parts-work.dk/da/">
 <script>if (new Date() >= new Date('2027-02-01T00:00:00+01:00')) document.documentElement.classList.add('ny-over');</script>
 <script>if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');</script>
+<script>document.documentElement.classList.add('js-head');</script>
 </head>
-<body>
+<body class="pg-home">
 
 <a class="ny-bar ny" href="#new-year">New Year start: save up to 2,000 kr on coaching until 31 January →</a>
 
@@ -765,6 +766,15 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>
+/* Home: the menu bar stays out of the way on the first screen and slides in once you scroll */
+(function () {
+  var b = document.body, t = 0;
+  function check() { b.classList.toggle('head-on', window.scrollY > window.innerHeight * 0.45); }
+  window.addEventListener('scroll', function () { if (!t) t = requestAnimationFrame(function () { t = 0; check(); }); }, { passive: true });
+  check();
 })();
 </script>
 </body>
