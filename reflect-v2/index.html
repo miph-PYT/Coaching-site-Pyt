@@ -143,7 +143,9 @@ textarea{min-height:140px;resize:vertical;line-height:1.55}
   :root:not([data-theme="light"]){ --cream:#161a38; --paper:#1f2550; --ink:#f7f2ec; --muted:#cfd3e6; --line:#343b6e; --accent:#e6a2ad; --accent-ink:#1f2550; --error:#f3a0a8; }
 }
 body{position:relative}
-body::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10.5rem;right:-9.0rem;width:30rem;aspect-ratio:1;border-radius:50%;background:url(../images/blots/seed.jpg) center/cover}
+@keyframes tool-float{from{transform:rotate(0deg) scale(1)}to{transform:translate(-8px,10px) rotate(12deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+body::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10.5rem;right:-9.0rem;width:30rem;aspect-ratio:1;border-radius:50%;animation:tool-float 24s ease-in-out infinite alternate;background:url(../images/blots/seed.jpg) center/cover}
 @media (max-width:700px){body::before{width:18rem;top:-7.2rem;right:-6.3rem;opacity:.7}}
 .brand,.home{font-family:"IBM Plex Mono",monospace;font-weight:400}
 </style>

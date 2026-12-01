@@ -167,13 +167,14 @@
   .brand { font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 1rem; }
   .kicker { font-family: "IBM Plex Mono", monospace; font-weight: 400; color: #8a2b34; }
   body { background: #f7f2ec; position: relative; }
-  body::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10.5rem;right:-9.0rem;width:30rem;aspect-ratio:1;border-radius:50%;background:url(../images/blots/eclipse.jpg) center/cover}
+  @keyframes tool-float{from{transform:rotate(0deg) scale(1)}to{transform:translate(-8px,10px) rotate(12deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+body::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10.5rem;right:-9.0rem;width:30rem;aspect-ratio:1;border-radius:50%;animation:tool-float 24s ease-in-out infinite alternate;background:url(../images/blots/eclipse.jpg) center/cover}
 @media (max-width:700px){body::before{width:18rem;top:-7.2rem;right:-6.3rem;opacity:.7}}
 </style>
 </head>
 <body>
 
-<canvas class="parts-layer" aria-hidden="true"></canvas>
 
 <header class="site">
   <div class="in">
@@ -476,162 +477,6 @@
   </div>
 </footer>
 
-<script>
-/* Soft orbs, as on parts-work.dk. They follow the exercise gently:
-   drifting on their own, huddled together while we talk about blending,
-   one drifting a little apart when we make space, breathing together at the end. */
-(function () {
-  var canvas = document.querySelector('.parts-layer');
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d');
-  var COLOURS = ['#e6a2ad', '#a9c0de', '#c8b2d6', '#f0c2a8', '#b9cfe6', '#e9b7c0'];
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pointer = { x: -9999, y: -9999 };
-  var w, h, small, parts = [], t = 0;
-  var mood = 'drift', k = 0, alpha = 0;
-
-  var MOODS = {
-    arrive: 'drift', blended: 'blend', unblended: 'space',
-    start: 'drift', recognise: 'drift', form: 'drift', distance: 'space',
-    toward: 'drift', another: 'drift', notyet: 'drift',
-    aha: 'breathe', stop: 'breathe', note: 'breathe'
-  };
-
-  function area() {
-    // the open space to the right of the reading column; a narrow strip on phones
-    var col = Math.min(w - 48, 576), right = (w + col) / 2;
-    if (small || w - right < 180) return { x0: w * 0.86, x1: w * 1.04, y0: h * 0.15, y1: h * 0.95 };
-    return { x0: right + 40, x1: w - 30, y0: h * 0.14, y1: h * 0.92 };
-  }
-
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
-    var a0 = { right: (w + Math.min(w - 48, 576)) / 2 };
-    small = w < 760 || w - a0.right < 180;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function make() {
-    var a = area(), n = 6, scale = small ? 0.34 : Math.min(1, (a.x1 - a.x0) / 320);
-    parts = [];
-    for (var i = 0; i < n; i++) {
-      parts.push({
-        x: a.x0 + Math.random() * (a.x1 - a.x0),
-        y: a.y0 + Math.random() * (a.y1 - a.y0),
-        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
-        r: (30 + Math.random() * 50) * scale,
-        c: COLOURS[i % COLOURS.length],
-        phase: Math.random() * Math.PI * 2,
-        wob: 0.5 + Math.random() * 0.8,
-        orbit: 0.35 + (i / n) * 0.75,
-        angle: (i / n) * Math.PI * 2
-      });
-    }
-  }
-
-  // where each orb would like to be in the current mood
-  function target(p, i, a) {
-    var cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2;
-    var unit = small ? 40 : 100;
-    if (mood === 'blend') {
-      // huddled on top of each other
-      return [cx + Math.cos(p.angle) * unit * 0.18 * p.orbit, cy + Math.sin(p.angle) * unit * 0.18 * p.orbit];
-    }
-    if (mood === 'space') {
-      // the others stay close; the first (lilac) one drifts a little way off
-      if (i === 0) return [cx + (small ? 0 : unit * 0.35), cy + unit * (small ? 3.2 : 2.1)];
-      return [cx + Math.cos(p.angle) * unit * 0.35 * p.orbit, cy - unit * 0.6 + Math.sin(p.angle) * unit * 0.35 * p.orbit];
-    }
-    // breathe: a loose, shared orbit
-    return [cx + Math.cos(p.angle) * unit * p.orbit, cy + Math.sin(p.angle) * unit * p.orbit * 0.8];
-  }
-
-  function step(dt) {
-    t += dt;
-    var a = area();
-    k += ((mood === 'drift' ? 0 : 1) - k) * Math.min(1, dt * 0.9);
-    alpha += ((small ? 0.28 : 0.5) - alpha) * Math.min(1, dt * 0.8);   // fade in on load
-    var free = 1 - k;
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i];
-      // wander on their own
-      p.vx += Math.sin(t * 0.3 * p.wob + p.phase) * 0.003 * free;
-      p.vy += Math.cos(t * 0.25 * p.wob + p.phase * 1.3) * 0.003 * free;
-      // a little shy of the cursor
-      var dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy), reach = p.r + 110;
-      if (d < reach && d > 0) { var f = (1 - d / reach) * 0.1 * free; p.vx += dx / d * f; p.vy += dy / d * f; }
-      // jostle for space while drifting
-      for (var j = 0; j < parts.length; j++) {
-        if (j === i) continue;
-        var q = parts[j], ex = p.x - q.x, ey = p.y - q.y, e = Math.hypot(ex, ey), min = (p.r + q.r) * 0.85;
-        if (e < min && e > 0) { var g = (1 - e / min) * 0.04 * free; p.vx += ex / e * g; p.vy += ey / e * g; }
-      }
-      // stay in the open space
-      if (p.x < a.x0 + p.r * 0.5) p.vx += 0.03 * free;
-      if (p.x > a.x1) p.vx -= 0.03 * free;
-      if (p.y < a.y0) p.vy += 0.02 * free;
-      if (p.y > a.y1) p.vy -= 0.02 * free;
-      p.vx *= 0.985; p.vy *= 0.985;
-      var sp = Math.hypot(p.vx, p.vy); if (sp > 1.6) { p.vx *= 1.6 / sp; p.vy *= 1.6 / sp; }
-      p.x += p.vx * dt * 60; p.y += p.vy * dt * 60;
-      // ease toward the mood's shape, slowly
-      p.angle += dt * 0.1;
-      var tg = target(p, i, a);
-      var ease = Math.min(1, dt * 1.1) * k;
-      p.x += (tg[0] - p.x) * ease; p.y += (tg[1] - p.y) * ease;
-      p.size = 1 + (mood === 'breathe' ? Math.sin(t * 0.55) * 0.07 * k : 0);
-    }
-  }
-
-  function blob(x, y, r, phase, wob) {
-    var n = 9, pts = [];
-    for (var i = 0; i < n; i++) {
-      var an = (i / n) * Math.PI * 2;
-      var rr = r * (1 + 0.07 * Math.sin(t * wob + i * 1.7 + phase) + 0.04 * Math.sin(t * 0.7 + i * 2.9));
-      pts.push([x + Math.cos(an) * rr, y + Math.sin(an) * rr]);
-    }
-    ctx.beginPath();
-    ctx.moveTo((pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2);
-    for (var m = 0; m < n; m++) {
-      var p = pts[m], q = pts[(m + 1) % n];
-      ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
-    }
-    ctx.closePath();
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.globalAlpha = alpha;
-    for (var i = parts.length - 1; i >= 0; i--) {   // the lilac one on top
-      var p = parts[i];
-      ctx.fillStyle = p.c;
-      blob(p.x, p.y, p.r * (p.size || 1), p.phase, p.wob);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  window.partsMood = function (step) { mood = MOODS[step] || 'drift'; };
-
-  resize(); make();
-  if (still) { alpha = small ? 0.28 : 0.5; draw(); return; }
-
-  var last = 0;
-  function frame(now) {
-    var dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
-    step(dt); draw();
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  window.addEventListener('pointermove', function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-  document.addEventListener('pointerleave', function () { pointer.x = pointer.y = -9999; });
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var was = small; resize(); if (was !== small) make(); }, 150); });
-})();
-</script>
 <script>
 (function () {
   // Paste the Google Apps Script web-app URL here. "" = the email button explains that sending isn't set up yet.

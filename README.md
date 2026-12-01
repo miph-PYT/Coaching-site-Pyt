@@ -78,7 +78,7 @@ These things are not in the CMS. Change them in the HTML files (on GitHub: open 
 
 | Feature | Where | How it works |
 |---|---|---|
-| **Floating parts** | Home, Parts-work, Blog | Soft coloured shapes drift on the right side of the page, react a little to the mouse and to scrolling, and gather together near the contact section. They're drawn in a `<canvas class="parts-layer">`. They never lock or block scrolling. People who've switched on *reduce motion* see them standing still. |
+| **Slow-moving pictures** | Every page | The blot pictures (top of each page, the booking section, the workshop header, the three part dots, the circle on the tools) drift, turn or breathe very slowly on their own. Nothing reacts to scrolling. It's all in `assets/v2.css` (look for `drift`, `float`, `pan`, `breathe`). People who've switched on *reduce motion* see them standing still. The old floating shapes were removed in Dec 2026. |
 | **Journey line** | Home (*How I work*), Parts-work (*What happens in a session*) | A line draws itself between the numbered steps when the section comes into view. |
 | **Crossed-out lines** | Workshops | The critic's lines get crossed out one by one, and a kinder question appears under each. |
 | **Mobile menu** | Every page | On phones the top bar shows your name, **Book** and a ☰ button. Tapping ☰ opens the links as a list; tapping a link closes it. |

@@ -71,15 +71,30 @@ a:hover { color: var(--red); }
 }
 .hero .wrap > * { max-width: min(100%, 40rem); }
 .hero h1 { color: var(--lilac); }
-@media (max-width: 860px) { .hero::after { width: 70vw; right: -25vw; top: 2rem; transform: none; opacity: 0.45; } }
+.hero::after { animation: float 26s ease-in-out infinite alternate; }
+@media (max-width: 860px) {
+  .hero::after { width: 70vw; right: -25vw; top: 2rem; transform: none; opacity: 0.45; animation-name: float-m; }
+  .hero.hero-blot::after { width: auto; top: -6%; right: -6%; opacity: 1; animation-name: drift; }
+}
+
+/* Slow, slight movement on the pictures (nothing follows the scroll) */
+@keyframes drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-2%, 1.5%); } }
+@keyframes float { from { transform: translateY(-50%) rotate(0deg) scale(1); } to { transform: translateY(calc(-50% - 14px)) rotate(10deg) scale(1.04); } }
+@keyframes float-m { from { transform: rotate(0deg) scale(1); } to { transform: translateY(-10px) rotate(10deg) scale(1.04); } }
+@keyframes pan { from { background-position: 0% 40%; } to { background-position: 100% 60%; } }
 
 /* Home hero: full-bleed blot, white type, like the business card */
 .hero.hero-blot {
-  background: url(../images/blots/tide-wide.jpg) center / cover;
+  background: #efe6df; position: relative; overflow: hidden;
   min-height: min(86vh, 860px); display: flex; align-items: stretch;
   padding: clamp(4rem, 10vw, 7rem) 0 clamp(2.5rem, 5vw, 3.5rem); text-align: center; color: #fff;
 }
-.hero.hero-blot::after { display: none; }
+.hero.hero-blot::after {
+  display: block; inset: -6%; width: auto; aspect-ratio: auto; border-radius: 0; opacity: 1;
+  top: -6%; right: -6%; transform: none;
+  background: url(../images/blots/tide-wide.jpg) center / cover;
+  animation: drift 40s ease-in-out infinite alternate;
+}
 .hero.hero-blot .wrap { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 2.5rem; }
 .hero.hero-blot .wrap > * { max-width: 100%; }
 .hero.hero-blot h1 {
@@ -161,9 +176,15 @@ a:hover { color: var(--red); }
 
 /* Contact: blot band */
 .contact {
-  background: url(../images/blots/horizon.jpg) center 80% / cover; color: #fff; text-align: center;
+  background: #e7a29b; color: #fff; text-align: center; position: relative; overflow: hidden;
   margin: 0 clamp(0rem, 2vw, 2rem) clamp(0rem, 2vw, 2rem); border-radius: clamp(0rem, 3vw, 2.5rem);
 }
+.contact::before {
+  content: ""; position: absolute; inset: -8%; z-index: 0; pointer-events: none;
+  background: url(../images/blots/horizon.jpg) center 80% / cover;
+  animation: drift 34s ease-in-out infinite alternate-reverse;
+}
+.contact .wrap { position: relative; z-index: 1; }
 .contact .wrap > * { margin-inline: auto; }
 .contact h2 { color: #fff; font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 1; text-shadow: 0 2px 24px rgba(120, 30, 40, 0.3); }
 .contact p { color: #fff; text-shadow: 0 1px 14px rgba(120, 30, 40, 0.35); }
@@ -179,14 +200,15 @@ footer { color: var(--soft); font-family: var(--mono); font-size: 0.85rem; }
 footer .biz strong { color: var(--lilac); }
 footer a { color: var(--slate); }
 
-@media (prefers-reduced-motion: reduce) { .part-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .part-dot, .hero::after, .contact::before, .pg-workshops .letter-head { animation: none !important; } }
 
 /* ---------- Workshops page (light "letter" layout, now in the new palette) ---------- */
 body.pg-workshops { background: var(--ground) !important; color: var(--lilac) !important; }
 .pg-workshops .letter { position: relative; }
 .pg-workshops .letter-head {
   height: clamp(9rem, 22vw, 14rem); margin: 0 0 2rem; border-radius: 2rem;
-  background: url(../images/blots/three.jpg) center 40% / cover;
+  background: url(../images/blots/three.jpg) 0% 40% / 140% auto;
+  animation: pan 30s ease-in-out infinite alternate;
 }
 .pg-workshops .letter .sign { font-size: 2.2rem; margin-top: 2rem; }
 .pg-workshops .letter h1, .pg-workshops .letter h2, .pg-workshops .wcard h3, .pg-workshops .sign { color: var(--lilac) !important; }
