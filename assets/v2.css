@@ -264,15 +264,11 @@ body.pg-workshops { background: var(--ground) !important; color: var(--lilac) !i
 #work .tier-featured .btn, #work .ny-banner .btn, .pg-workshops .btn { --be: rgba(31, 37, 80, 0.45); }
 .hero.hero-blot .btn-quiet, .contact .btn-quiet { background-color: rgba(255, 255, 255, 0.12); }
 
-/* ---------- Paper ground: soft grain over the whole page, colour shifting gently down the page ---------- */
+/* ---------- Page ground: off-white, colour shifting gently down the page ---------- */
 html { background: #f7f2ec; }
 body, body.pg-workshops {
   background: linear-gradient(180deg, #f7f2ec 0%, #f8eeea 18%, #f3edf1 38%, #edf0f4 58%, #f5efe9 80%, #f8f1ea 100%) !important;
 }
 .band, .hero:not(.hero-blot) { background: transparent; }
 .band-alt { background: rgba(255, 255, 255, 0.3); }
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
-  background: var(--grain); background-size: 180px 180px; opacity: 0.28;
-}
 .site { background: rgba(247, 242, 236, 0.82) !important; }
