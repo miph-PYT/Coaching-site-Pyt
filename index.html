@@ -428,10 +428,15 @@
       </div>
     </div>
 
+<<<<<<< HEAD
     <div class="offer-group sessions-group">
       <p class="kicker">One session at a time</p>
       <p class="group-lead">Try parts-work, or bring one thing you keep circling around. No commitment beyond the session.</p>
       <div class="offer-cols cols-2 sessions">
+=======
+    <!-- DO NOT rename or remove id="first", and keep it on this page: the QR code printed on
+         the business cards points to https://www.parts-work.dk/#first (see README). -->
+>>>>>>> origin/main
     <details class="row-offer row-featured bg-seed" id="first">
       <summary>
         <span class="dot" aria-hidden="true"></span>
@@ -833,6 +838,10 @@
   document.querySelectorAll('a[href="#first"]').forEach(function (a) {
     a.addEventListener('click', function () { if (first) first.open = true; });
   });
+  // Arriving via parts-work.dk/#first (printed QR code on the business cards) opens it too
+  function openFromHash() { if (first && location.hash === '#first') first.open = true; }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 })();
 </script>
 </body>
