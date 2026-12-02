@@ -27,6 +27,23 @@ The menu on every page links to: Parts-work, How I work, Story, Offers, Workshop
 
 ---
 
+## ⚠️ Printed links: don't break these
+
+Some addresses are printed on paper (business cards), so they can't be updated once they're out there. They must keep working.
+
+| Printed address | Where it's printed | What it opens |
+|---|---|---|
+| **https://www.parts-work.dk/#first** | QR code on the coaching business card | The *Start here* first-session offer (495 kr) on the English homepage. It opens automatically when someone arrives through this link. |
+
+**Before you change the site, check that you're not:**
+- renaming or removing `id="first"` in `index.html`, or moving that section to another page (the Danish homepage has the same id; keep that too)
+- changing the domain, the `www`, or the `CNAME` file
+- moving the English homepage away from the root address (`/`)
+
+If one of these has to change, keep an element with `id="first"` on the homepage, or add a redirect, so the QR code still lands somewhere useful.
+
+---
+
 ## What you can edit without code (Pages CMS)
 
 Go to **https://app.pagescms.org**, sign in with GitHub, choose **Coaching-site-Pyt** → **main**.
