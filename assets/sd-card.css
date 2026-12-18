@@ -1,0 +1,29 @@
+/* Date as Yourself card in the Softer Dating look (loaded after v2 styles) */
+@font-face { font-family: "TAN Vivre Libre"; src: url("/assets/fonts/TAN-VIVRE-LIBRE-Regular.otf") format("opentype"); font-display: swap; }
+#work .sd-card { --sd-petal: #F9F2F3; --sd-blush: #F1E2E7; --sd-ink: #43273B; --sd-rose: #C26A8D; --sd-rose-deep: #A84A72; --sd-peach: #F2C5A6; --sd-lilac: #CDB8DC; --sd-on-dark: #E9D9E2;
+  background: var(--sd-petal); color: var(--sd-ink); border-radius: 1.6rem; overflow: hidden; font-family: "Karla", "Helvetica Neue", sans-serif; }
+#work .sd-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; padding: 1.4rem 2.2rem; background: linear-gradient(100deg, var(--sd-peach) 0%, var(--sd-blush) 48%, var(--sd-lilac) 100%); }
+#work .sd-card h3 { margin: 0; font-family: "TAN Vivre Libre", Georgia, serif !important; font-style: normal !important; font-weight: 400 !important; font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.1; color: var(--sd-ink); }
+#work .sd-card .sd-tag { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; color: var(--sd-ink); text-decoration: none; }
+#work .sd-card .sd-tag::before { content: ""; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--sd-rose); }
+#work .sd-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem; padding: 2.2rem 2.2rem 2.4rem; }
+#work .sd-text { display: flex; flex-direction: column; gap: 1rem; }
+#work .sd-text p { margin: 0; color: var(--sd-ink); font-size: 1.1rem; line-height: 1.6; }
+#work .sd-card .sd-line { font-style: italic; font-size: 1.3rem; color: var(--sd-rose-deep); }
+#work .sd-card .sd-meta { font-size: 1rem; color: var(--sd-rose-deep); }
+#work .sd-parts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+#work .sd-parts li { padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.95rem; background: #fff; }
+#work .sd-parts li:nth-child(1) { background: var(--sd-peach); }
+#work .sd-parts li:nth-child(2) { background: var(--sd-lilac); }
+#work .sd-parts li:nth-child(3) { background: var(--sd-blush); }
+#work .sd-card .sd-btn { align-self: flex-start; display: inline-block; padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 1.05rem; text-decoration: none; }
+#work .sd-card .sd-btn-line { margin-top: 0.3rem; border: 1.5px solid var(--sd-rose-deep); color: var(--sd-rose-deep); }
+#work .sd-card .sd-btn-line:hover { background: var(--sd-rose-deep); color: #fff; }
+#work .sd-card .sd-btn-fill { margin-top: 0.4rem; background: var(--sd-rose); color: #fff; }
+#work .sd-card .sd-btn-fill:hover { background: var(--sd-rose-deep); color: #fff; }
+#work .sd-test { background: var(--sd-ink); border-radius: 1.6rem; padding: 1.9rem; display: flex; flex-direction: column; justify-content: center; gap: 0.7rem; }
+#work .sd-test .sd-kicker { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sd-peach); }
+#work .sd-test .sd-q { margin: 0; font-family: "TAN Vivre Libre", Georgia, serif !important; font-size: 2rem; line-height: 1.1; color: var(--sd-petal); }
+#work .sd-test p { margin: 0; color: var(--sd-on-dark); line-height: 1.5; }
+#work .sd-why { margin: 1rem 0 0; max-width: 48rem; color: var(--soft); font-size: 0.98rem; }
+@media (max-width: 860px) { #work .sd-body { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.8rem 1.4rem 2rem; } .sd-band { padding: 1.2rem 1.4rem; } }
