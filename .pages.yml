@@ -54,6 +54,7 @@ content:
           - { name: image_alt, label: "Picture description (for screen readers)", type: string }
           - { name: length, label: "Length (e.g. 2 hours)", type: string }
           - { name: language, label: Language, type: string }
+          - { name: format, label: "Format (empty shows: In person, sitting, everyday clothes, no touch)", type: string }
           - { name: group, label: "Group size (leave empty to hide)", type: string }
           - { name: price, label: "Price (leave empty to hide)", type: string }
           - { name: next, label: "Next date and venue (empty shows 'Dates announced soon')", type: string }
@@ -75,6 +76,7 @@ content:
           - { name: length_da, label: "Danish: Length", type: string }
           - { name: language_da, label: "Danish: Language", type: string }
           - { name: next_da, label: "Danish: Next date and venue", type: string }
+          - { name: format_da, label: "Danish: Format", type: string }
           - { name: group_da, label: "Danish: Group size", type: string }
           - { name: price_da, label: "Danish: Price", type: string }
           - { name: signup_label_da, label: "Danish: Sign-up button text", type: string }

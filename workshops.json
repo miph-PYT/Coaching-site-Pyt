@@ -98,7 +98,7 @@
       "signup_link": "https://www.instagram.com/studio.oui.malmo/",
       "signup_label": "Sign up via Studio Oui",
       "bring": "A notebook and a pen",
-      "intro": "Not now. Go away. Why are you like this?\n\nThat's how most of us talk to our demons: the inner critic, the procrastinator, the one who says yes when we mean no. We argue with them, ignore them or try to shout them down. It rarely works.\n\nIn this workshop we do the opposite. We sit down with one of them, move a little closer and get curious. What is it trying to do for you? What is it afraid would happen if it stopped?\n\nI call them demons because that's how they can feel. In parts-work there are no bad parts, and even the scary ones have a good reason for what they do.\n\nThe cuddling is a metaphor, by the way. There's no touch in this workshop.",
+      "intro": "Not now. Go away. Why are you like this?\n\nThat's how most of us talk to our demons: the inner critic, the procrastinator, the one who says yes when we mean no. We argue with them, ignore them or try to shout them down. It rarely works.\n\nIn this workshop we do the opposite. We sit down with one of them, move a little closer and get curious. What is it trying to do for you? What is it afraid would happen if it stopped?\n\nI call them demons because that's how they can feel. In parts-work there are no bad parts, and even the scary ones have a good reason for what they do.",
       "foryou": [
         "You know a part of you that you'd rather hide or get rid of",
         "You get in your own way and wonder, \"Why can't I just do it?\"",
@@ -140,7 +140,7 @@
       "next_da": "Torsdag 21. januar 2027, kl. 18.00–21.00, Studio Oui, Slussgatan 13, Malmö",
       "signup_label_da": "Tilmeld dig via Studio Oui",
       "bring_da": "En notesbog og en kuglepen",
-      "intro_da": "Ikke nu. Gå væk. Hvorfor er du sådan?\n\nSådan taler de fleste af os til vores dæmoner: den indre kritiker, overspringshandleren, den del, der siger ja, når vi mener nej. Vi diskuterer med dem, ignorerer dem eller prøver at råbe dem ned. Det virker sjældent.\n\nI denne workshop gør vi det modsatte. Vi sætter os ned med en af dem, rykker lidt tættere på og bliver nysgerrige. Hvad prøver den at gøre for dig? Hvad er den bange for, der ville ske, hvis den holdt op?\n\nJeg kalder dem dæmoner, fordi det er sådan, de kan føles. I parts-work findes der ingen dårlige dele, og selv de skræmmende har en god grund til det, de gør.\n\nKrammeriet er i øvrigt en metafor. Der er ingen berøring i denne workshop.",
+      "intro_da": "Ikke nu. Gå væk. Hvorfor er du sådan?\n\nSådan taler de fleste af os til vores dæmoner: den indre kritiker, overspringshandleren, den del, der siger ja, når vi mener nej. Vi diskuterer med dem, ignorerer dem eller prøver at råbe dem ned. Det virker sjældent.\n\nI denne workshop gør vi det modsatte. Vi sætter os ned med en af dem, rykker lidt tættere på og bliver nysgerrige. Hvad prøver den at gøre for dig? Hvad er den bange for, der ville ske, hvis den holdt op?\n\nJeg kalder dem dæmoner, fordi det er sådan, de kan føles. I parts-work findes der ingen dårlige dele, og selv de skræmmende har en god grund til det, de gør.",
       "foryou_da": [
         "Du kender en del af dig selv, som du helst vil skjule eller af med",
         "Du står i vejen for dig selv og tænker: \"Hvorfor kan jeg ikke bare gøre det?\"",
@@ -172,7 +172,9 @@
           "title": "Afslutning",
           "text": "Vi takker delen, og du får et kort med spørgsmålene med hjem til næste gang, den dukker op."
         }
-      ]
+      ],
+      "format": "In person, sitting, everyday clothes",
+      "format_da": "Fysisk fremmøde, siddende, almindeligt tøj"
     }
   ]
 }

@@ -183,7 +183,7 @@ footer{background:var(--ground);margin-top:3rem}
   function nextText(w) { return w.next ? w.next : 'Dates announced soon'; }
 
   function sections(w) {
-    var rows = [['Length', w.length], ['Format', 'In person, sitting, everyday clothes, no touch'], ['Group size', w.group], ['Language', w.language], ['Bring', w.bring], ['Price', w.price], ['Next session', nextText(w)]]
+    var rows = [['Length', w.length], ['Format', w.format || 'In person, sitting, everyday clothes, no touch'], ['Group size', w.group], ['Language', w.language], ['Bring', w.bring], ['Price', w.price], ['Next session', nextText(w)]]
       .filter(function (r) { return r[1]; });
     var mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(w.title);
     return (w.foryou && w.foryou.length ? '<h2>This is for you if&hellip;</h2><ul>' + w.foryou.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +

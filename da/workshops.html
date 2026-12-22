@@ -183,7 +183,7 @@ footer{background:var(--ground);margin-top:3rem}
   function nextText(w) { return w.next ? w.next : 'Datoer kommer snart'; }
 
   function sections(w) {
-    var rows = [['Varighed', w.length], ['Format', 'Fysisk fremmøde, siddende, almindeligt tøj, ingen berøring'], ['Gruppestørrelse', w.group], ['Sprog', w.language], ['Medbring', w.bring], ['Pris', w.price], ['Næste gang', nextText(w)]]
+    var rows = [['Varighed', w.length], ['Format', w.format || 'Fysisk fremmøde, siddende, almindeligt tøj, ingen berøring'], ['Gruppestørrelse', w.group], ['Sprog', w.language], ['Medbring', w.bring], ['Pris', w.price], ['Næste gang', nextText(w)]]
       .filter(function (r) { return r[1]; });
     var mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(w.title);
     return (w.foryou && w.foryou.length ? '<h2>Det her er for dig, hvis&hellip;</h2><ul>' + w.foryou.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
@@ -236,7 +236,7 @@ footer{background:var(--ground);margin-top:3rem}
     var STATUS = { 'Open for sign-up': 'Åben for tilmelding', 'On request': 'Efter aftale', 'Coming soon': 'Kommer snart' };
     var src = (data && data.workshops && data.workshops.length ? data.workshops : FALLBACK).map(function (w) {
       var o = {}; for (var k in w) o[k] = w[k];
-      ['title', 'tagline', 'length', 'language', 'group', 'price', 'next', 'bring', 'intro', 'foryou', 'steps', 'signup_label', 'image_alt'].forEach(function (k) {
+      ['title', 'tagline', 'length', 'language', 'group', 'price', 'next', 'bring', 'intro', 'foryou', 'steps', 'signup_label', 'image_alt', 'format'].forEach(function (k) {
         var v = w[k + '_da']; if (v && (!Array.isArray(v) || v.length)) o[k] = v;
       });
       o.status = STATUS[w.status] || w.status;

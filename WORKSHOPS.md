@@ -42,7 +42,7 @@ That's it. Give the website 1–2 minutes, then refresh **www.parts-work.dk/work
 Every workshop page automatically gets:
 - the **Workshop** label at the top
 - the "Everything is an invitation … not therapy" note
-- the practical box with **Format: In person, sitting, everyday clothes, no touch**
+- the practical box with **Format: In person, sitting, everyday clothes, no touch** (unless you write something else in the **Format** field)
 - the buttons to ask about dates and to book it for a space or team
 - the free 20-minute call link and your signature
 
