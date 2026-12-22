@@ -55,6 +55,8 @@ content:
           - { name: group, label: "Group size (leave empty to hide)", type: string }
           - { name: price, label: "Price (leave empty to hide)", type: string }
           - { name: next, label: "Next date and venue (empty shows 'Dates announced soon')", type: string }
+          - { name: signup_link, label: "Sign-up link (https://…, leave empty for sign-up by email to you)", type: string }
+          - { name: signup_label, label: "Sign-up button text", type: string }
           - { name: bring, label: "What to bring", type: string }
           - { name: intro, label: "Intro text (leave an empty line between paragraphs)", type: text }
           - { name: foryou, label: "This is for you if… (one line each)", type: string, list: true }
@@ -70,6 +72,9 @@ content:
           - { name: length_da, label: "Danish: Length", type: string }
           - { name: language_da, label: "Danish: Language", type: string }
           - { name: next_da, label: "Danish: Next date and venue", type: string }
+          - { name: group_da, label: "Danish: Group size", type: string }
+          - { name: price_da, label: "Danish: Price", type: string }
+          - { name: signup_label_da, label: "Danish: Sign-up button text", type: string }
           - { name: bring_da, label: "Danish: What to bring", type: string }
           - { name: intro_da, label: "Danish: Intro text (leave an empty line between paragraphs)", type: text }
           - { name: foryou_da, label: "Danish: This is for you if… (one line each)", type: string, list: true }

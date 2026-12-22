@@ -31,6 +31,8 @@ That's it. Give the website 1–2 minutes, then refresh **www.parts-work.dk/work
 | **Group size** | Leave empty to hide it. | 6–14 people |
 | **Price** | Leave empty to hide it. | 250 kr |
 | **Next date and venue** | Leave empty and the page says *"Dates announced soon"* with an **Ask about dates** button. Fill it in and the button changes to **Save me a seat**. | Thursday 15 January, 17:00, Café X |
+| **Sign-up link** | A full web address if people sign up somewhere else. Leave empty and the button writes to you by email. Only used when there is a date. | https://… |
+| **Sign-up button text** | What the button says when there is a sign-up link. | Sign up via Studio Oui |
 | **What to bring** | | A notebook and a pen |
 | **Intro text** | A few paragraphs about the workshop. **Leave an empty line between paragraphs.** The first paragraph is shown larger, in italics, so it works well for the part's voice (e.g. *"Just say yes. They'll be disappointed."*). | |
 | **This is for you if…** | One line per item. Click **Add** for each new line. | You find it hard to say no |

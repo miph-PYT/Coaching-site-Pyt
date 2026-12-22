@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg?v=pw" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=pw">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="description" content="Kaffe med din indre kritiker: en parts-work-workshop i København med Philipp Mitterhofer. Mød stemmen, der holder dig tilbage, med nysgerrighed i stedet for kamp.">
+<meta name="description" content="Kaffe med din indre kritiker: en parts-work-workshop i København og Malmö med Philipp Mitterhofer. Mød stemmen, der holder dig tilbage, med nysgerrighed i stedet for kamp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -129,6 +129,7 @@ footer{background:var(--ground);margin-top:3rem}
 <div class="letter-head" aria-hidden="true"></div>
 <p class="label">Workshop</p>
 <h1 id="f-title">Kaffe med din indre kritiker</h1>
+<p class="date" id="f-next" hidden></p>
 <p class="ask">Har du nogensinde prøvet at sætte dig ned med din indre kritiker?</p>
 <ul class="crossed">
 <li><s>Det er ikke godt nok endnu.</s><em>Hvad prøver du at beskytte mig mod?</em></li>
@@ -164,7 +165,7 @@ footer{background:var(--ground);margin-top:3rem}
       <a href="https://www.instagram.com/partswork_dk/">@partswork_dk</a>
     </address>
     <div class="foot-right">
-      <p>Coaching er ikke terapi eller medicinsk behandling.<br>Alle priser er i DKK inkl. 25 % moms.</p>
+      <p>Coaching er ikke terapi eller medicinsk behandling.<br>Priser i DKK er inkl. 25 % moms.</p>
       <p>© 2026 Philipp Mitterhofer · parts-work.dk</p>
     </div>
   </div>
@@ -188,13 +189,14 @@ footer{background:var(--ground);margin-top:3rem}
       (w.steps && w.steps.length ? '<h2>Sådan foregår det</h2><ol class="steps">' + w.steps.map(function (s) { return '<li><b>' + esc(s.title) + '.</b> ' + esc(s.text) + '</li>'; }).join('') + '</ol>' : '') +
       '<p style="margin-top:1.5rem">Alt er en invitation. Du bestemmer selv, hvor meget du deler; at skrive og lytte tæller som at deltage fuldt ud. Det her er ikke terapi. Vi bliver ved hverdagens mønstre, ikke gamle sår.</p>' +
       '<div class="card"><dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
-      '<div class="actions"><a class="btn" href="' + mail + '">' + (w.next ? 'Reservér en plads til mig' : 'Spørg om datoer') + '</a>' +
+      '<div class="actions">' + (w.next && /^https?:/.test(w.signup_link || '') ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(w.signup_link) + '">' + esc(w.signup_label || 'Reservér en plads til mig') + '</a>' : '<a class="btn" href="' + mail + '">' + (w.next ? 'Reservér en plads til mig' : 'Spørg om datoer') + '</a>') +
       '<a class="btn btn-quiet" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent(w.title + ' til vores fællesskab') + '">Book den til jeres fællesskab</a></div></div>';
   }
 
   function renderList() {
     var main = items[0], rest = items.slice(1);
     if (main) document.getElementById('featured').innerHTML = sections(main);
+    var fn = document.getElementById('f-next'); fn.hidden = !(main && main.next); fn.textContent = main && main.next || '';
     document.getElementById('more').hidden = !rest.length;
     list.innerHTML = rest.map(function (w) {
       return '<a class="wcard" href="#' + esc(w.slug) + '">' +
@@ -228,7 +230,7 @@ footer{background:var(--ground);margin-top:3rem}
     var STATUS = { 'Open for sign-up': 'Åben for tilmelding', 'On request': 'Efter aftale', 'Coming soon': 'Kommer snart' };
     var src = (data && data.workshops && data.workshops.length ? data.workshops : FALLBACK).map(function (w) {
       var o = {}; for (var k in w) o[k] = w[k];
-      ['title', 'tagline', 'length', 'language', 'group', 'price', 'next', 'bring', 'intro', 'foryou', 'steps'].forEach(function (k) {
+      ['title', 'tagline', 'length', 'language', 'group', 'price', 'next', 'bring', 'intro', 'foryou', 'steps', 'signup_label'].forEach(function (k) {
         var v = w[k + '_da']; if (v && (!Array.isArray(v) || v.length)) o[k] = v;
       });
       o.status = STATUS[w.status] || w.status;
