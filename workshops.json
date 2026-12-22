@@ -88,6 +88,8 @@
       "slug": "cuddle-with-your-demons",
       "status": "Open for sign-up",
       "tagline": "An evening with the parts of you that you'd rather not invite.",
+      "image": "images/cuddle-with-your-demons.jpg",
+      "image_alt": "Drawing of a person on a cushion holding a small many-eyed monster in a blanket, with two more little monsters and a sleeping cat beside them",
       "length": "3 hours",
       "language": "English",
       "group": "Up to 26 people",
@@ -130,6 +132,7 @@
         }
       ],
       "tagline_da": "En aften med de dele af dig, du helst ikke ville invitere.",
+      "image_alt_da": "Tegning af en person på en pude, der holder et lille monster med mange øjne i et tæppe, med to små monstre mere og en sovende kat ved siden af",
       "length_da": "3 timer",
       "language_da": "Engelsk",
       "group_da": "Op til 26 personer",

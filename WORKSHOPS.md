@@ -26,6 +26,7 @@ That's it. Give the website 1–2 minutes, then refresh **www.parts-work.dk/work
 | **Web address** | A short name for the link: lowercase, dashes instead of spaces, no special letters (æ, ø, å). Must be different for every workshop. | `people-pleaser` |
 | **Status** | Pick one: *Open for sign-up*, *On request* or *Coming soon*. Shown as a small label. | On request |
 | **One-line description** | One sentence under the title. | Saying no without the guilt. |
+| **Picture** | Shown at the top of the workshop's own page and on its card in the list. | |
 | **Length** | How long it takes. | 2 hours |
 | **Language** | Which language(s). | English or Danish |
 | **Group size** | Leave empty to hide it. | 6–14 people |
