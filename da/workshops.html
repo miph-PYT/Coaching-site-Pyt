@@ -69,7 +69,7 @@ footer{background:var(--ground);margin-top:3rem}
 .wcard .meta{font-size:.9rem;color:#6b7f7b}
 .wcard .more{font-family:var(--display);font-weight:800;color:var(--ground);font-size:.95rem}
 .frame{padding-left:1.2rem}.frame li{margin-bottom:.5rem}
-.back{display:inline-block;text-decoration:none;color:#6b7f7b;margin-bottom:1.5rem}
+.back{display:table;text-decoration:none;color:#6b7f7b;margin-bottom:1.5rem}
 .intro-voice p:first-child{font-family:var(--voice);font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.3;color:#9a8c7a}
 .letter[hidden]{display:none}
 .label{display:inline-block;background:var(--ground);color:#f4ede3;font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border-radius:999px;margin:0 0 1rem}
@@ -196,7 +196,8 @@ footer{background:var(--ground);margin-top:3rem}
   function renderList() {
     var main = items[0], rest = items.slice(1);
     if (main) document.getElementById('featured').innerHTML = sections(main);
-    var fn = document.getElementById('f-next'); fn.hidden = !(main && main.next); fn.textContent = main && main.next || '';
+    var fn = document.getElementById('f-next'); var up = items.filter(function (w) { return w.next; })[0]; fn.hidden = !up;
+    fn.innerHTML = !up ? '' : up === main ? esc(up.next) : 'Næste åbne workshop: <a href="#' + esc(up.slug) + '">' + esc(up.title) + '</a><br>' + esc(up.next);
     document.getElementById('more').hidden = !rest.length;
     list.innerHTML = rest.map(function (w) {
       return '<a class="wcard" href="#' + esc(w.slug) + '">' +
@@ -212,6 +213,7 @@ footer{background:var(--ground);margin-top:3rem}
       '<a class="back" href="#">&larr; Tilbage</a>' +
       '<p class="label">Workshop</p>' +
       '<h1>' + esc(w.title) + '</h1>' +
+      (w.next ? '<p class="date">' + esc(w.next) + '</p>' : '') +
       (w.tagline ? '<p class="lead">' + esc(w.tagline) + '</p>' : '') +
       '<div class="intro-voice">' + paras(w.intro) + '</div>' + sections(w) +
       '<p>Hvis der dukker noget op, som du gerne vil se nærmere på, er du velkommen til at <a href="https://cal.com/philippm/intro-session" target="_blank" rel="noopener">booke en første session på 45 minutter</a>.</p>' +

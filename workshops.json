@@ -3,15 +3,13 @@
     {
       "title": "Coffee with Your Inner Critic",
       "slug": "inner-critic",
-      "status": "Open for sign-up",
+      "status": "On request",
       "tagline": "Meeting the voice that holds you back, with curiosity instead of a fight.",
-      "length": "3 hours in Malmö. For your space or team: 60 minutes (lunch version) or 2 hours",
-      "language": "English in Malmö. For your space or team: English or Danish",
-      "group": "Up to 26 people",
-      "price": "440 SEK per person (Malmö, 21 January)",
-      "next": "Thursday 21 January 2027, 18:00–21:00, Studio Oui, Slussgatan 13, Malmö",
-      "signup_link": "https://www.instagram.com/studio.oui.malmo/",
-      "signup_label": "Sign up via Studio Oui",
+      "length": "60 minutes (lunch version) or 2 hours",
+      "language": "English or Danish",
+      "group": "",
+      "price": "",
+      "next": "",
       "bring": "A notebook and a pen",
       "intro": "It's not good enough yet. Who do you think you are? Just one more check before you send it.\n\nMost of us know that voice. And most of us have tried to argue with it, ignore it or shout it down. It rarely works.\n\nIn this workshop we sit down with the inner critic over a cup of coffee and get curious about it. What is it trying to do for you? What is it afraid would happen if it stopped?\n\nEven the loud, critical one has a good reason for what it does.",
       "foryou": [
@@ -48,8 +46,8 @@
       ],
       "title_da": "Kaffe med din indre kritiker",
       "tagline_da": "Mød stemmen, der holder dig tilbage, med nysgerrighed i stedet for kamp.",
-      "length_da": "3 timer i Malmö. Til jeres fællesskab eller team: 60 minutter (frokostversion) eller 2 timer",
-      "language_da": "Engelsk i Malmö. Til jeres fællesskab eller team: engelsk eller dansk",
+      "length_da": "60 minutter (frokostversion) eller 2 timer",
+      "language_da": "Engelsk eller dansk",
       "bring_da": "En notesbog og en kuglepen",
       "intro_da": "Det er ikke godt nok endnu. Hvem tror du lige, du er? Lige et tjek mere, før du sender det.\n\nDe fleste af os kender den stemme. Og de fleste af os har prøvet at diskutere med den, ignorere den eller råbe den ned. Det virker sjældent.\n\nI denne workshop sætter vi os ned med den indre kritiker over en kop kaffe og bliver nysgerrige på den. Hvad prøver den at gøre for dig? Hvad er den bange for, der ville ske, hvis den holdt op?\n\nSelv den højlydte, kritiske del har en god grund til det, den gør.",
       "foryou_da": [
@@ -83,11 +81,95 @@
           "title": "Afslutning",
           "text": "Vi takker delen, og du får et kort med spørgsmålene med hjem til næste gang, den dukker op."
         }
+      ]
+    },
+    {
+      "title": "Cuddle with Your Demons",
+      "slug": "cuddle-with-your-demons",
+      "status": "Open for sign-up",
+      "tagline": "An evening with the parts of you that you'd rather not invite.",
+      "length": "3 hours",
+      "language": "English",
+      "group": "Up to 26 people",
+      "price": "440 SEK per person",
+      "next": "Thursday 21 January 2027, 18:00–21:00, Studio Oui, Slussgatan 13, Malmö",
+      "signup_link": "https://www.instagram.com/studio.oui.malmo/",
+      "signup_label": "Sign up via Studio Oui",
+      "bring": "A notebook and a pen",
+      "intro": "Not now. Go away. Why are you like this?\n\nThat's how most of us talk to our demons: the inner critic, the procrastinator, the one who says yes when we mean no. We argue with them, ignore them or try to shout them down. It rarely works.\n\nIn this workshop we do the opposite. We sit down with one of them, move a little closer and get curious. What is it trying to do for you? What is it afraid would happen if it stopped?\n\nI call them demons because that's how they can feel. In parts-work there are no bad parts, and even the scary ones have a good reason for what they do.\n\nThe cuddling is a metaphor, by the way. There's no touch in this workshop.",
+      "foryou": [
+        "You know a part of you that you'd rather hide or get rid of",
+        "You get in your own way and wonder, \"Why can't I just do it?\"",
+        "You're tired of fighting yourself",
+        "You're curious about parts-work and don't know where to start"
       ],
+      "steps": [
+        {
+          "title": "Landing",
+          "text": "We arrive, in the room and in the body."
+        },
+        {
+          "title": "Parts-work in plain words",
+          "text": "What a \"part\" is, and why there are no bad ones."
+        },
+        {
+          "title": "Meeting your demon",
+          "text": "You choose one part and get to know it in a guided exercise with your notebook."
+        },
+        {
+          "title": "Two questions",
+          "text": "We ask it what it's trying to do for you, and what it's afraid of."
+        },
+        {
+          "title": "Sharing",
+          "text": "In pairs, then in the group, as much or as little as you like."
+        },
+        {
+          "title": "Closing",
+          "text": "We thank the part, and you take home a card with the questions for the next time it shows up."
+        }
+      ],
+      "tagline_da": "En aften med de dele af dig, du helst ikke ville invitere.",
+      "length_da": "3 timer",
+      "language_da": "Engelsk",
       "group_da": "Op til 26 personer",
-      "price_da": "440 SEK pr. person (Malmö, 21. januar)",
+      "price_da": "440 SEK pr. person",
       "next_da": "Torsdag 21. januar 2027, kl. 18.00–21.00, Studio Oui, Slussgatan 13, Malmö",
-      "signup_label_da": "Tilmeld dig via Studio Oui"
+      "signup_label_da": "Tilmeld dig via Studio Oui",
+      "bring_da": "En notesbog og en kuglepen",
+      "intro_da": "Ikke nu. Gå væk. Hvorfor er du sådan?\n\nSådan taler de fleste af os til vores dæmoner: den indre kritiker, overspringshandleren, den del, der siger ja, når vi mener nej. Vi diskuterer med dem, ignorerer dem eller prøver at råbe dem ned. Det virker sjældent.\n\nI denne workshop gør vi det modsatte. Vi sætter os ned med en af dem, rykker lidt tættere på og bliver nysgerrige. Hvad prøver den at gøre for dig? Hvad er den bange for, der ville ske, hvis den holdt op?\n\nJeg kalder dem dæmoner, fordi det er sådan, de kan føles. I parts-work findes der ingen dårlige dele, og selv de skræmmende har en god grund til det, de gør.\n\nKrammeriet er i øvrigt en metafor. Der er ingen berøring i denne workshop.",
+      "foryou_da": [
+        "Du kender en del af dig selv, som du helst vil skjule eller af med",
+        "Du står i vejen for dig selv og tænker: \"Hvorfor kan jeg ikke bare gøre det?\"",
+        "Du er træt af at kæmpe mod dig selv",
+        "Du er nysgerrig på parts-work og ved ikke, hvor du skal starte"
+      ],
+      "steps_da": [
+        {
+          "title": "Ankomst",
+          "text": "Vi lander, i rummet og i kroppen."
+        },
+        {
+          "title": "Parts-work i almindelige ord",
+          "text": "Hvad en \"del\" er, og hvorfor der ikke findes dårlige dele."
+        },
+        {
+          "title": "Mød din dæmon",
+          "text": "Du vælger en del og lærer den at kende i en guidet øvelse med din notesbog."
+        },
+        {
+          "title": "To spørgsmål",
+          "text": "Vi spørger den, hvad den prøver at gøre for dig, og hvad den er bange for."
+        },
+        {
+          "title": "Deling",
+          "text": "To og to, derefter i gruppen, så meget eller så lidt du har lyst til."
+        },
+        {
+          "title": "Afslutning",
+          "text": "Vi takker delen, og du får et kort med spørgsmålene med hjem til næste gang, den dukker op."
+        }
+      ]
     }
   ]
 }
