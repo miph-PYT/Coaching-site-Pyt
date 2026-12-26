@@ -21,7 +21,7 @@ It's a plain website: each page is one HTML file with its own styles and scripts
 | **Session reflection** | `reflect/index.html` → `parts-work.dk/reflect` | Client reflection form with a setup step only you see, and overall feedback. Hidden from search engines. |
 | **First-session reflection** | `reflect-new/index.html` → `parts-work.dk/reflect-new` | *"After our first session"* reflection form, English and Danish. Hidden from search engines. |
 | **Danish pages** | `da/index.html`, `da/parts-work.html`, `da/workshops.html`, `da/blog.html` | The same four pages in Danish. The **DA / EN** button in the menu switches between them. If you change text on an English page, change the Danish page too. |
-| **Booking page** | `book/index.html` → `parts-work.dk/book` | Two buttons that open Cal.com: the free 20-minute call or the 45-minute first session. For QR codes at workshops. Not in the menu, and hidden from search engines. |
+| **Booking page** | `book/index.html` → `parts-work.dk/book` | Three options: the free 20-minute call and the 45-minute first session (both open Cal.com), and the newsletter sign-up. For QR codes at workshops. Not in the menu, and hidden from search engines. |
 | **New-look tools** | `try-v2/`, `reflect-v2/`, `reflect-new-v2/` | Copies of the three tools in the new design. They send answers to the same Google Sheets as the originals. The originals (`try/`, `reflect/`, `reflect-new/`) are untouched and still work, so links on cards and in old emails keep working. |
 
 The menu on every page links to: Parts-work, How I work, Story, Offers, Workshops, Blog, and the **Book** button.
@@ -35,7 +35,7 @@ Some addresses are printed on paper (business cards), so they can't be updated o
 | Printed address | Where it's printed | What it opens |
 |---|---|---|
 | **https://www.parts-work.dk/#first** | QR code on the coaching business card | The *Start here* first-session offer (495 kr) on the English homepage. It opens automatically when someone arrives through this link. |
-| **https://www.parts-work.dk/book/** | QR codes on Philipp's phone cards for events | The booking page with two buttons (free call or first session). |
+| **https://www.parts-work.dk/book/** | QR codes on Philipp's phone cards for events | The booking page (free call, first session or newsletter). |
 
 **Before you change the site, check that you're not:**
 - renaming or removing `id="first"` in `index.html`, or moving that section to another page (the Danish homepage has the same id; keep that too)
