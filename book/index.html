@@ -24,7 +24,14 @@
   .choice + .choice { margin-top: 0.8rem; background: #f7f2ec; color: #1f2550; }
   .choice strong { display: block; font-size: 1.25rem; font-weight: 600; }
   .choice:hover { background: #8a2b34; border-color: #8a2b34; color: #f7f2ec; }
-  .choice:focus-visible { outline: 3px solid #8a2b34; outline-offset: 3px; }
+  .letter { margin-top: 1.1rem; }
+  .letter summary { display: inline-block; padding: 0.5rem; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 0.2em; }
+  .letter summary::-webkit-details-marker { display: none; }
+  .letter form { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+  .letter input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 0.7rem 1rem; border: 2px solid #1f2550; border-radius: 1.1rem; background: #f7f2ec; color: #1f2550; }
+  .letter button { font: inherit; font-weight: 600; padding: 0.7rem 1rem; border: 2px solid #1f2550; border-radius: 1.1rem; background: #1f2550; color: #f7f2ec; cursor: pointer; }
+  .letter p { margin-top: 0.5rem; }
+  .letter :focus-visible, .choice:focus-visible { outline: 3px solid #8a2b34; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -34,7 +41,16 @@
   <h1>How would you like to start?</h1>
   <a class="choice" href="https://cal.com/philippm/coaching20"><strong>Free call</strong>20 minutes online, to find out if it fits</a>
   <a class="choice" href="https://cal.com/philippm/intro-session"><strong>First session</strong>45 minutes, 495 DKK<br>Online or in Copenhagen</a>
+  <details class="letter">
+    <summary>Not now? Get my occasional letter.</summary>
+    <form action="https://app.kit.com/forms/10384668/subscriptions" method="post" data-newsletter>
+      <input name="email_address" type="email" required placeholder="Your email" aria-label="Your email" autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p data-newsletter-done tabindex="-1" hidden>Thank you. Please check your email and click the link to confirm.</p>
+  </details>
 </main>
+<script src="/newsletter.js" defer></script>
 <script data-goatcounter="https://pytpyt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

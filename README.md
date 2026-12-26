@@ -103,7 +103,7 @@ These things are not in the CMS. Change them in the HTML files (on GitHub: open 
 | **Mobile menu** | Every page | On phones the top bar shows your name, **Book** and a ☰ button. Tapping ☰ opens the links as a list; tapping a link closes it. |
 | **Workshops from the CMS** | Workshops | The page reads `workshops.json`. The first workshop fills the page; the others are listed under *More workshops*. Each one opens at `workshops.html#web-address`. Empty fields are hidden. |
 | **Blog from the CMS** | Blog | The page reads `posts.json`. Each post opens at `blog.html#web-address`. |
-| **Newsletter sign-up** | Blog | Opens the visitor's own email program with a ready-made message to Philipp@parts-work.dk (subject *Newsletter sign-up*). There's no mailing-list service behind it yet. |
+| **Newsletter sign-up** | Blog (English and Danish), `/book/` | Adds the visitor to the Kit form *Parts-work newsletter* (`newsletter.js`). Kit then emails them a link to confirm. The sender address and email text are set in Kit. |
 | **Reflection forms** | `reflect/`, `reflect-new/` | Answers are sent to a Google Sheet through a Google Apps Script web app (the `script.google.com/macros/...` address in each form). If you ever make a new Apps Script, update that address in both forms. |
 
 ---
