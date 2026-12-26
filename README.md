@@ -35,7 +35,7 @@ Some addresses are printed on paper (business cards), so they can't be updated o
 | Printed address | Where it's printed | What it opens |
 |---|---|---|
 | **https://www.parts-work.dk/#first** | QR code on the coaching business card | The *Start here* first-session offer (495 kr) on the English homepage. It opens automatically when someone arrives through this link. |
-| **https://www.parts-work.dk/book/** | QR code on Philipp's phone card for workshops | The booking page with two buttons (free call or first session). |
+| **https://www.parts-work.dk/book/** | QR codes on Philipp's phone cards for events | The booking page with two buttons (free call or first session). |
 
 **Before you change the site, check that you're not:**
 - renaming or removing `id="first"` in `index.html`, or moving that section to another page (the Danish homepage has the same id; keep that too)
