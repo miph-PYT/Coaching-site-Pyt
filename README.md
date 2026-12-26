@@ -22,6 +22,7 @@ It's a plain website: each page is one HTML file with its own styles and scripts
 | **First-session reflection** | `reflect-new/index.html` → `parts-work.dk/reflect-new` | *"After our first session"* reflection form, English and Danish. Hidden from search engines. |
 | **Danish pages** | `da/index.html`, `da/parts-work.html`, `da/workshops.html`, `da/blog.html` | The same four pages in Danish. The **DA / EN** button in the menu switches between them. If you change text on an English page, change the Danish page too. |
 | **Booking page** | `book/index.html` → `parts-work.dk/book` | Three options: the free 20-minute call and the 45-minute first session (both open Cal.com), and the newsletter sign-up. For QR codes at workshops. Not in the menu, and hidden from search engines. |
+| **Newsletter thank-you** | `thank-you/index.html` → `parts-work.dk/thank-you` | Where Kit sends people after they confirm their newsletter sign-up. Not in the menu, and hidden from search engines. |
 | **New-look tools** | `try-v2/`, `reflect-v2/`, `reflect-new-v2/` | Copies of the three tools in the new design. They send answers to the same Google Sheets as the originals. The originals (`try/`, `reflect/`, `reflect-new/`) are untouched and still work, so links on cards and in old emails keep working. |
 
 The menu on every page links to: Parts-work, How I work, Story, Offers, Workshops, Blog, and the **Book** button.
@@ -103,7 +104,7 @@ These things are not in the CMS. Change them in the HTML files (on GitHub: open 
 | **Mobile menu** | Every page | On phones the top bar shows your name, **Book** and a ☰ button. Tapping ☰ opens the links as a list; tapping a link closes it. |
 | **Workshops from the CMS** | Workshops | The page reads `workshops.json`. The first workshop fills the page; the others are listed under *More workshops*. Each one opens at `workshops.html#web-address`. Empty fields are hidden. |
 | **Blog from the CMS** | Blog | The page reads `posts.json`. Each post opens at `blog.html#web-address`. |
-| **Newsletter sign-up** | Blog (English and Danish), `/book/` | Adds the visitor to the Kit form *Parts-work newsletter* (`newsletter.js`). Kit then emails them a link to confirm. The sender address and email text are set in Kit. |
+| **Newsletter sign-up** | Blog (English and Danish), `/book/` | Adds the visitor to the Kit form *Parts-work newsletter* (`newsletter.js`). Kit then emails them a link to confirm. The sender address, email text and the *Parts-work letter* design are set in Kit; that design uses `images/newsletter-header.jpg`, so keep the file. |
 | **Reflection forms** | `reflect/`, `reflect-new/` | Answers are sent to a Google Sheet through a Google Apps Script web app (the `script.google.com/macros/...` address in each form). If you ever make a new Apps Script, update that address in both forms. |
 
 ---
